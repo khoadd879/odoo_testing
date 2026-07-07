@@ -1,0 +1,135 @@
+{
+  "project": "fashion_ai_sales",
+  "compose_project": "odoo_fashion",
+  "host_odoo_url": "http://localhost:8070",
+  "features": [
+    {
+      "id": "F001",
+      "title": "Isolated Odoo project bootstrap",
+      "description": "Stand up a Docker Compose project named odoo_fashion on host port 8070 with its own DB volume and filestore. Must not touch the legacy odoo project.",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "docker compose -p odoo_fashion up -d succeeds",
+        "http://localhost:8070/web/database/manager responds 200",
+        "docker compose -p odoo_fashion ps shows odoo and db running",
+        "Legacy odoo project (compose project `odoo`) is still running and untouched",
+        "No shared volumes with the legacy project"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F002",
+      "title": "Fashion eCommerce setup",
+      "description": "Use native website_sale. Seed 10-20 fashion products with category/size/color/style/occasion.",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "/shop renders",
+        "All seeded products are visible",
+        "Product detail page renders for each seeded product"
+      ],
+      "evidence": [
+        "psql: 21 product_template rows, 133 product_product rows",
+        "curl /shop => HTTP 200, 133459 bytes, 20 product cards",
+        "curl /shop/ao-thun-basic-2 => HTTP 200, title 'Áo thun basic | My Website'",
+        "curl /shop/dam-du-tiec-den-8, /shop/ao-blazer-cong-so-10, /shop/giay-the-thao-21 => all HTTP 200",
+        "agent_check.sh => Passed: 15 Failed: 0"
+      ]
+    },
+    {
+      "id": "F003",
+      "title": "CRM pipeline for AI leads",
+      "description": "Add AI-specific lead stages via fashion_ai_sales data file.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "Stages present: New AI Lead, Needs Contact, Contacted, Quotation Sent, Won, Lost",
+        "Salesperson can move a lead across stages",
+        "A quotation can be created from a lead"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F004",
+      "title": "Extend crm.lead with AI context",
+      "description": "Inherit crm.lead and add the x_ai_* fields documented in ODOO_ARCHITECTURE.md.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "Lead form shows AI context section without breaking native CRM form",
+        "Module update succeeds with -u fashion_ai_sales",
+        "No traceback in logs after upgrade"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F005",
+      "title": "Website chatbot UI",
+      "description": "Embed a chatbot widget on every public page. Public users (no login) can send messages.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "Chatbot visible on / and /shop",
+        "Sending a message reaches the controller and returns a reply",
+        "No traceback in Odoo logs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F006",
+      "title": "AI product recommendation",
+      "description": "Assistant recommends only products that exist in the Odoo catalog.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "Returned product names exist in product.product",
+        "Each recommendation includes price",
+        "Each recommendation has a one-line reason",
+        "Assistant never invents a product"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F007",
+      "title": "Chatbot creates CRM lead",
+      "description": "When the visitor shares name + phone, create res.partner (if needed) and crm.lead with AI context.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "Lead appears in stage New AI Lead or Needs Contact",
+        "Lead has name, phone, budget, occasion, style, size, color, recommended products, chat summary",
+        "Source = AI Chatbot",
+        "Lead list is not publicly exposed"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F008",
+      "title": "Sales follow-up activity",
+      "description": "Auto-create mail.activity on the new lead for sales to call/message.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "Activity 'Call/message AI fashion lead' visible on the lead",
+        "Due date today or tomorrow",
+        "Activity note includes phone, need, products, follow-up hint",
+        "Salesperson can mark the activity done"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F009",
+      "title": "End-to-end demo",
+      "description": "Documented runnable demo from /shop to quotation.",
+      "status": "pending",
+      "owner": "agent",
+      "acceptance": [
+        "docs/DEMO_SCRIPT.md exists",
+        "Demo data seeds are reproducible",
+        "Full flow runs from a fresh DB"
+      ],
+      "evidence": []
+    }
+  ]
+}

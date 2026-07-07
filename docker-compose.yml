@@ -1,0 +1,73 @@
+name: odoo_fashion
+
+# Isolated Odoo stack for the Fashion AI Sales project.
+# Project name: odoo_fashion  (NEVER reuse the legacy `odoo` project name)
+# Host ports:  8070 (Odoo web), 8073 (longpolling), 5433 (postgres debug),
+#              9001 (reserved for the AI sidecar, added in a later feature).
+
+services:
+  db:
+    image: postgres:15
+    container_name: odoo_fashion_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_DB=postgres
+    volumes:
+      # Project-scoped named volumes. Do NOT mount anything from
+      # /home/khoa/Company/odoo/ here — that would couple the projects.
+      - odoo_fashion_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # No host port binding by default. Uncomment `ports` only when you need
+    # to inspect the DB from the host (psql, IDE). Keeps the legacy
+    # project's `5432` untouched.
+    # ports:
+    #   - "5433:5432"
+
+  odoo:
+    image: odoo:19.0
+    container_name: odoo_fashion_app
+    user: "101:101"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+      - HOME=/var/lib/odoo
+      - XDG_DATA_HOME=/var/lib/odoo/.local/share
+      - XDG_CONFIG_HOME=/var/lib/odoo/.local/share
+      - XDG_CACHE_HOME=/var/lib/odoo/.local/share
+    volumes:
+      # Project-scoped Odoo filestore. Independent from the legacy project.
+      - odoo_fashion_data:/var/lib/odoo
+      # Project-scoped custom addons path. Only this repo's modules.
+      - ./custom_addons:/mnt/custom_addons:ro
+      # Project-scoped config file.
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+    ports:
+      - "8070:8069"   # Odoo web UI
+      - "8073:8072"   # longpolling / gevent
+    command:
+      - odoo
+      - --config=/etc/odoo/odoo.conf
+      - --dev=reload,qweb,werkzeug,xml
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8069/web/login"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  odoo_fashion_db:
+    name: odoo_fashion_db
+  odoo_fashion_data:
+    name: odoo_fashion_data
