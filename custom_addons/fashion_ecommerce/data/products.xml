@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
-        <record id="product_linen_shirt" model="product.template">
-            <field name="name">Áo sơ mi Linen</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/linen-shirt.jpg"/>
-            <field name="list_price">890000</field>
+        <!-- Dụng cụ cầm tay -->
+        <record id="product_wrench_set_14" model="product.template">
+            <field name="name">Bộ cờ lê vòng miệng 14 chi tiết</field>
+            <field name="default_code">TCK-CT-001</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/wrench-set-14.jpg"/>
+            <field name="list_price">1250000</field>
+            <field name="categ_id" ref="internal_category_hand_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -14,18 +17,16 @@
             <field name="website_sequence">10</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Sơ mi linen thoáng nhẹ, phom suông vừa vặn cho ngày làm việc và cuối tuần.</p>
+                <p>Bộ 14 cờ lê thép hợp kim cho bảo trì máy, xe và công việc lắp ráp tại xưởng.</p>
+                <ul><li>Dải kích thước phổ dụng</li><li>Hộp đựng cứng, dễ kiểm soát dụng cụ</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l'), ref('attribute_size_xl')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_white'), ref('attribute_color_beige')])]})
-            ]"/>
         </record>
-
-        <record id="product_essential_tee" model="product.template">
-            <field name="name">Áo thun Essential</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/essential-tee.jpg"/>
-            <field name="list_price">390000</field>
+        <record id="product_combination_pliers_8" model="product.template">
+            <field name="name">Kìm đa năng 8 inch</field>
+            <field name="default_code">TCK-CT-002</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/combination-pliers-8.jpg"/>
+            <field name="list_price">320000</field>
+            <field name="categ_id" ref="internal_category_hand_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -35,18 +36,16 @@
             <field name="website_sequence">20</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Chất cotton mềm, cổ tròn tối giản và độ dày phù hợp để mặc quanh năm.</p>
+                <p>Kìm đa năng hàm răng cứng, tay cầm chống trượt cho cắt, kẹp và giữ chi tiết.</p>
+                <ul><li>Chiều dài 8 inch</li><li>Phù hợp bảo trì điện và cơ khí</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l'), ref('attribute_size_xl')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_black'), ref('attribute_color_white'), ref('attribute_color_terracotta')])]})
-            ]"/>
         </record>
-
-        <record id="product_relaxed_blazer" model="product.template">
-            <field name="name">Blazer Relaxed</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/relaxed-blazer.jpg"/>
-            <field name="list_price">1890000</field>
+        <record id="product_screwdriver_set_12" model="product.template">
+            <field name="name">Bộ tua vít kỹ thuật 12 chi tiết</field>
+            <field name="default_code">TCK-CT-003</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/screwdriver-set-12.jpg"/>
+            <field name="list_price">450000</field>
+            <field name="categ_id" ref="internal_category_hand_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -56,18 +55,16 @@
             <field name="website_sequence">30</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Blazer vai mềm với đường cắt gọn, dễ phối cùng sơ mi hoặc áo thun.</p>
+                <p>Bộ tua vít dẹt và bake với cán bám chắc, sắp xếp gọn trong hộp mang theo.</p>
+                <ul><li>12 kích thước thông dụng</li><li>Thân thép cứng, đầu gia công chính xác</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_black'), ref('attribute_color_beige')])]})
-            ]"/>
         </record>
-
-        <record id="product_wide_leg_trousers" model="product.template">
-            <field name="name">Quần tây Ống suông</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/wide-leg-trousers.jpg"/>
-            <field name="list_price">990000</field>
+        <record id="product_machinist_hammer_500g" model="product.template">
+            <field name="name">Búa nguội cán sợi 500g</field>
+            <field name="default_code">TCK-CT-004</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/machinist-hammer-500g.jpg"/>
+            <field name="list_price">220000</field>
+            <field name="categ_id" ref="internal_category_hand_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -75,20 +72,20 @@
             <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">40</field>
-            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Quần ống suông cạp vừa, tạo chuyển động tự nhiên và giữ phom suốt ngày dài.</p>
+                <p>Búa nguội 500g cân bằng tốt cho lắp ráp, nắn chỉnh và công việc cơ khí thường ngày.</p>
+                <ul><li>Đầu búa thép tôi</li><li>Cán chống trượt, giảm rung khi thao tác</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l'), ref('attribute_size_xl')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_black'), ref('attribute_color_navy')])]})
-            ]"/>
         </record>
 
-        <record id="product_everyday_chinos" model="product.template">
-            <field name="name">Quần Kaki Everyday</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/everyday-chinos.jpg"/>
-            <field name="list_price">790000</field>
+        <!-- Dụng cụ điện -->
+        <record id="product_hammer_drill_850w" model="product.template">
+            <field name="name">Máy khoan động lực 850W</field>
+            <field name="default_code">TCK-DI-001</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/hammer-drill-850w.jpg"/>
+            <field name="list_price">1490000</field>
+            <field name="categ_id" ref="internal_category_power_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -98,18 +95,16 @@
             <field name="website_sequence">50</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Kaki co giãn nhẹ, phom gọn và bảng màu trung tính cho trang phục hằng ngày.</p>
+                <p>Máy khoan động lực 850W cho khoan thép, gỗ và tường với tay cầm phụ kiểm soát tốt.</p>
+                <ul><li>Chế độ khoan thường và khoan búa</li><li>Điều tốc điện tử</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l'), ref('attribute_size_xl')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_beige'), ref('attribute_color_navy')])]})
-            ]"/>
         </record>
-
-        <record id="product_minimal_midi_dress" model="product.template">
-            <field name="name">Đầm Midi Tối giản</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/minimal-midi-dress.jpg"/>
-            <field name="list_price">1490000</field>
+        <record id="product_angle_grinder_900w" model="product.template">
+            <field name="name">Máy mài góc 900W</field>
+            <field name="default_code">TCK-DI-002</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/angle-grinder-900w.jpg"/>
+            <field name="list_price">1250000</field>
+            <field name="categ_id" ref="internal_category_power_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -117,20 +112,18 @@
             <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">60</field>
-            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses')])]"/>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Đầm midi đường nét sạch, nhấn eo nhẹ và phù hợp từ công sở đến buổi tối.</p>
+                <p>Máy mài góc thân gọn cho cắt, mài và làm sạch bề mặt kim loại trong xưởng.</p>
+                <ul><li>Công suất 900W</li><li>Vành chắn và tay cầm phụ điều chỉnh được</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_black'), ref('attribute_color_terracotta')])]})
-            ]"/>
         </record>
-
-        <record id="product_softline_skirt" model="product.template">
-            <field name="name">Chân váy Softline</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/softline-skirt.jpg"/>
-            <field name="list_price">1090000</field>
+        <record id="product_cutoff_saw_355mm" model="product.template">
+            <field name="name">Máy cắt sắt bàn 355mm</field>
+            <field name="default_code">TCK-DI-003</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/cutoff-saw-355mm.jpg"/>
+            <field name="list_price">3590000</field>
+            <field name="categ_id" ref="internal_category_power_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -138,20 +131,18 @@
             <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">70</field>
-            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses')])]"/>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Chân váy rủ mềm với độ bóng nhẹ, cân bằng giữa thanh lịch và thoải mái.</p>
+                <p>Máy cắt bàn đĩa 355mm với ê-tô giữ phôi, phù hợp cắt ống và thanh thép.</p>
+                <ul><li>Đế thép ổn định</li><li>Vành che đĩa và tay cầm vận hành chắc chắn</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_size'), 'value_ids': [(6, 0, [ref('attribute_size_s'), ref('attribute_size_m'), ref('attribute_size_l')])]}),
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_beige'), ref('attribute_color_navy')])]})
-            ]"/>
         </record>
-
-        <record id="product_canvas_tote" model="product.template">
-            <field name="name">Túi Tote Canvas</field>
-            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/canvas-tote.jpg"/>
-            <field name="list_price">490000</field>
+        <record id="product_impact_wrench_550nm" model="product.template">
+            <field name="name">Máy siết bu lông pin 550Nm</field>
+            <field name="default_code">TCK-DI-004</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/impact-wrench-550nm.jpg"/>
+            <field name="list_price">2790000</field>
+            <field name="categ_id" ref="internal_category_power_tools"/>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
@@ -159,13 +150,323 @@
             <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">80</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Máy siết bu lông dùng pin, lực xoắn tối đa 550Nm cho bảo trì ô tô và kết cấu thép.</p>
+                <ul><li>Đầu vuông 1/2 inch</li><li>Thân máy bọc cao su chống trượt</li></ul>
+            </field>
+        </record>
+
+        <!-- Thiết bị hàn -->
+        <record id="product_inverter_welder_250a" model="product.template">
+            <field name="name">Máy hàn que Inverter 250A</field>
+            <field name="default_code">TCK-HA-001</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/inverter-welder-250a.jpg"/>
+            <field name="list_price">3290000</field>
+            <field name="categ_id" ref="internal_category_welding"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">90</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Máy hàn que inverter 250A gọn nhẹ, hồ quang ổn định cho xưởng và công trình.</p>
+                <ul><li>Kèm kìm hàn và kẹp mass</li><li>Quạt làm mát, bảo vệ quá nhiệt</li></ul>
+            </field>
+        </record>
+        <record id="product_mig_welder_250a" model="product.template">
+            <field name="name">Máy hàn MIG 250A</field>
+            <field name="default_code">TCK-HA-002</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/mig-welder-250a.jpg"/>
+            <field name="list_price">6490000</field>
+            <field name="categ_id" ref="internal_category_welding"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">100</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Máy hàn MIG 250A cho gia công khung, tủ và chi tiết thép với đường hàn liên tục.</p>
+                <ul><li>Điều chỉnh tốc độ cấp dây</li><li>Kèm súng hàn MIG và cáp mass</li></ul>
+            </field>
+        </record>
+        <record id="product_auto_darkening_helmet" model="product.template">
+            <field name="name">Mũ hàn điện tử tự động</field>
+            <field name="default_code">TCK-HA-003</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/auto-darkening-helmet.jpg"/>
+            <field name="list_price">590000</field>
+            <field name="categ_id" ref="internal_category_welding"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">110</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses'), ref('public_category_safety')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Mũ hàn tự động đổi sáng tối, che phủ tốt khuôn mặt khi hàn que và hàn MIG.</p>
+                <ul><li>Điều chỉnh độ nhạy và thời gian trễ</li><li>Đai đầu cân bằng, dễ tùy chỉnh</li></ul>
+            </field>
+        </record>
+        <record id="product_flux_core_wire_08mm" model="product.template">
+            <field name="name">Dây hàn lõi thuốc 0.8mm</field>
+            <field name="default_code">TCK-HA-004</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/flux-core-wire-08mm.jpg"/>
+            <field name="list_price">320000</field>
+            <field name="categ_id" ref="internal_category_welding"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">120</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses'), ref('public_category_consumables')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Cuộn dây hàn lõi thuốc 0.8mm dùng cho máy MIG không khí, tiện cho sửa chữa cơ động.</p>
+                <ul><li>Đường kính dây 0.8mm</li><li>Cuộn nhựa chắc chắn, cấp dây ổn định</li></ul>
+            </field>
+        </record>
+
+        <!-- Đo lường -->
+        <record id="product_digital_caliper_150mm" model="product.template">
+            <field name="name">Thước cặp điện tử 150mm</field>
+            <field name="default_code">TCK-DL-001</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/digital-caliper-150mm.jpg"/>
+            <field name="list_price">450000</field>
+            <field name="categ_id" ref="internal_category_measuring"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">130</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_accessories')])]"/>
             <field name="description_ecommerce" type="html">
-                <p>Tote canvas dày dặn, ngăn chứa rộng và quai đeo vừa vai cho nhịp sống đô thị.</p>
+                <p>Thước cặp điện tử 150mm cho đo ngoài, đo trong, đo sâu và đo bậc tại xưởng.</p>
+                <ul><li>Hiển thị số rõ ràng</li><li>Chuyển đổi mm/inch nhanh</li></ul>
             </field>
-            <field name="attribute_line_ids" eval="[
-                (0, 0, {'attribute_id': ref('attribute_color'), 'value_ids': [(6, 0, [ref('attribute_color_beige'), ref('attribute_color_black')])]})
-            ]"/>
+        </record>
+        <record id="product_digital_multimeter" model="product.template">
+            <field name="name">Đồng hồ vạn năng kỹ thuật số</field>
+            <field name="default_code">TCK-DL-002</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/digital-multimeter.jpg"/>
+            <field name="list_price">690000</field>
+            <field name="categ_id" ref="internal_category_measuring"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">140</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_accessories')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Đồng hồ vạn năng cầm tay để kiểm tra điện áp, dòng điện, điện trở và thông mạch.</p>
+                <ul><li>Vỏ bọc chống va đập</li><li>Kèm cặp que đo cách điện</li></ul>
+            </field>
+        </record>
+        <record id="product_tape_measure_5m" model="product.template">
+            <field name="name">Thước cuộn chống va đập 5m</field>
+            <field name="default_code">TCK-DL-003</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/tape-measure-5m.jpg"/>
+            <field name="list_price">180000</field>
+            <field name="categ_id" ref="internal_category_measuring"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">150</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_accessories')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Thước cuộn 5m có khóa lưỡi và vỏ bọc cao su, phù hợp đo tại xưởng và công trình.</p>
+                <ul><li>Lưỡi thước rộng, dễ đọc</li><li>Móc đầu linh hoạt cho đo trong và ngoài</li></ul>
+            </field>
+        </record>
+        <record id="product_laser_distance_40m" model="product.template">
+            <field name="name">Máy đo khoảng cách laser 40m</field>
+            <field name="default_code">TCK-DL-004</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/laser-distance-40m.jpg"/>
+            <field name="list_price">1350000</field>
+            <field name="categ_id" ref="internal_category_measuring"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">160</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_accessories')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Máy đo laser nhỏ gọn cho đo khoảng cách, diện tích và thể tích tới 40m.</p>
+                <ul><li>Thao tác một tay</li><li>Vỏ bọc chống trượt, màn hình dễ đọc</li></ul>
+            </field>
+        </record>
+
+        <!-- Vật tư cắt và mài -->
+        <record id="product_cutting_disc_set_100mm" model="product.template">
+            <field name="name">Hộp đá cắt inox 100mm - 25 viên</field>
+            <field name="default_code">TCK-VT-001</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/cutting-disc-set-100mm.jpg"/>
+            <field name="list_price">425000</field>
+            <field name="categ_id" ref="internal_category_consumables"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">170</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_consumables')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Hộp 25 đá cắt mỏng 100mm cho inox và thép tấm, phù hợp máy mài góc phổ thông.</p>
+                <ul><li>Đường cắt gọn</li><li>Đóng hộp tiện bảo quản tại kho</li></ul>
+            </field>
+        </record>
+        <record id="product_flap_disc_100mm" model="product.template">
+            <field name="name">Đĩa nhám xếp 100mm</field>
+            <field name="default_code">TCK-VT-002</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/flap-disc-100mm.jpg"/>
+            <field name="list_price">68000</field>
+            <field name="categ_id" ref="internal_category_consumables"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">180</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_consumables')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Đĩa nhám xếp 100mm dùng làm sạch mối hàn, phá ba via và hoàn thiện bề mặt kim loại.</p>
+                <ul><li>Lá nhám xếp đều</li><li>Hoạt động ổn định trên máy mài góc</li></ul>
+            </field>
+        </record>
+        <record id="product_hss_drill_set_19" model="product.template">
+            <field name="name">Bộ mũi khoan HSS 19 chi tiết</field>
+            <field name="default_code">TCK-VT-003</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/hss-drill-set-19.jpg"/>
+            <field name="list_price">520000</field>
+            <field name="categ_id" ref="internal_category_consumables"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">190</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_consumables')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Bộ 19 mũi khoan thép gió HSS, sắp xếp theo kích thước trong hộp kim loại.</p>
+                <ul><li>Phù hợp khoan thép mềm và kim loại màu</li><li>Dễ chọn đúng đường kính</li></ul>
+            </field>
+        </record>
+        <record id="product_hacksaw_blades_300mm" model="product.template">
+            <field name="name">Lưỡi cưa sắt 300mm - hộp 10</field>
+            <field name="default_code">TCK-VT-004</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/hacksaw-blades-300mm.jpg"/>
+            <field name="list_price">290000</field>
+            <field name="categ_id" ref="internal_category_consumables"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">200</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_consumables')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Hộp 10 lưỡi cưa sắt 300mm cho cắt ống, thanh ren và vật liệu kim loại mỏng.</p>
+                <ul><li>Răng cưa đều, đường cắt ổn định</li><li>Lỗ gá tiêu chuẩn 300mm</li></ul>
+            </field>
+        </record>
+
+        <!-- Bảo hộ lao động -->
+        <record id="product_safety_goggles" model="product.template">
+            <field name="name">Kính bảo hộ chống bụi trong suốt</field>
+            <field name="default_code">TCK-BH-001</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/safety-goggles.jpg"/>
+            <field name="list_price">120000</field>
+            <field name="categ_id" ref="internal_category_safety"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">210</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_safety')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Kính bảo hộ trong suốt ôm vùng mắt, hỗ trợ chống bụi và mảnh văng trong xưởng.</p>
+                <ul><li>Tầm nhìn rộng</li><li>Gọng nhẹ, dùng được trong thời gian dài</li></ul>
+            </field>
+        </record>
+        <record id="product_cut_resistant_gloves" model="product.template">
+            <field name="name">Găng tay chống cắt phủ nitrile</field>
+            <field name="default_code">TCK-BH-002</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/cut-resistant-gloves.jpg"/>
+            <field name="list_price">95000</field>
+            <field name="categ_id" ref="internal_category_safety"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">220</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_safety')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Găng tay sợi chống cắt với lòng bàn tay phủ nitrile tăng độ bám khi cầm chi tiết.</p>
+                <ul><li>Co giãn và thoáng tay</li><li>Phù hợp lắp ráp, gia công và kho vận</li></ul>
+            </field>
+        </record>
+        <record id="product_corded_earplugs" model="product.template">
+            <field name="name">Nút tai chống ồn có dây</field>
+            <field name="default_code">TCK-BH-003</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/corded-earplugs.jpg"/>
+            <field name="list_price">85000</field>
+            <field name="categ_id" ref="internal_category_safety"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">230</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_safety')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Nút tai chống ồn có dây, tái sử dụng và kèm hộp bảo quản cho môi trường xưởng.</p>
+                <ul><li>Thiết kế nhiều tầng ôm tai</li><li>Dây nối giúp hạn chế thất lạc</li></ul>
+            </field>
+        </record>
+        <record id="product_steel_toe_boots" model="product.template">
+            <field name="name">Giày bảo hộ mũi thép cổ cao</field>
+            <field name="default_code">TCK-BH-004</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/mechanical/products/steel-toe-boots.jpg"/>
+            <field name="list_price">650000</field>
+            <field name="categ_id" ref="internal_category_safety"/>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">True</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
+            <field name="is_published">True</field>
+            <field name="website_sequence">240</field>
+            <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_safety')])]"/>
+            <field name="description_ecommerce" type="html">
+                <p>Giày bảo hộ cổ cao, mũi thép và đế bám tốt cho xưởng cơ khí và công trình.</p>
+                <ul><li>Thân giày hỗ trợ cổ chân</li><li>Đế ngoài chống trượt, chịu mài mòn</li></ul>
+            </field>
         </record>
     </data>
 </odoo>

@@ -1,21 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
+        <record id="internal_category_mechanical" model="product.category">
+            <field name="name">Thiết bị cơ khí</field>
+            <field name="parent_id" ref="product.product_category_goods"/>
+        </record>
+        <record id="internal_category_hand_tools" model="product.category">
+            <field name="name">Dụng cụ cầm tay</field>
+            <field name="parent_id" ref="internal_category_mechanical"/>
+        </record>
+        <record id="internal_category_power_tools" model="product.category">
+            <field name="name">Dụng cụ điện</field>
+            <field name="parent_id" ref="internal_category_mechanical"/>
+        </record>
+        <record id="internal_category_welding" model="product.category">
+            <field name="name">Thiết bị hàn</field>
+            <field name="parent_id" ref="internal_category_mechanical"/>
+        </record>
+        <record id="internal_category_measuring" model="product.category">
+            <field name="name">Đo lường</field>
+            <field name="parent_id" ref="internal_category_mechanical"/>
+        </record>
+        <record id="internal_category_consumables" model="product.category">
+            <field name="name">Vật tư cắt &amp; mài</field>
+            <field name="parent_id" ref="internal_category_mechanical"/>
+        </record>
+        <record id="internal_category_safety" model="product.category">
+            <field name="name">Bảo hộ lao động</field>
+            <field name="parent_id" ref="internal_category_mechanical"/>
+        </record>
+
+        <!--
+            The first four XML IDs are retained for upgrade compatibility with
+            databases that previously used the fashion starter categories.
+        -->
         <record id="public_category_tops" model="product.public.category">
-            <field name="name">Áo</field>
+            <field name="name">Dụng cụ cầm tay</field>
             <field name="sequence">10</field>
         </record>
         <record id="public_category_bottoms" model="product.public.category">
-            <field name="name">Quần</field>
+            <field name="name">Dụng cụ điện</field>
             <field name="sequence">20</field>
         </record>
         <record id="public_category_dresses" model="product.public.category">
-            <field name="name">Váy &amp; Đầm</field>
+            <field name="name">Thiết bị hàn</field>
             <field name="sequence">30</field>
         </record>
         <record id="public_category_accessories" model="product.public.category">
-            <field name="name">Phụ kiện</field>
+            <field name="name">Đo lường</field>
             <field name="sequence">40</field>
+        </record>
+        <record id="public_category_consumables" model="product.public.category">
+            <field name="name">Vật tư cắt &amp; mài</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="public_category_safety" model="product.public.category">
+            <field name="name">Bảo hộ lao động</field>
+            <field name="sequence">60</field>
         </record>
     </data>
 </odoo>

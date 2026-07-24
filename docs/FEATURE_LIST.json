@@ -5,6 +5,28 @@
   "host_odoo_url": "http://localhost:8070",
   "features": [
     {
+      "id": "E005",
+      "title": "Tisoha mechanical storefront pivot",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "The public identity, homepage, header, storefront, and reports use a coherent mechanical supply visual system",
+        "Six mechanical categories and 24 published products cover varied workshop use cases",
+        "Every starter mechanical product has a unique SKU, description, VND price, local image, and stock tracking",
+        "Each mechanical SKU starts with 10 units, blocks overselling, and has a manual Buy replenishment rule at Min 5 and Max 20",
+        "Legacy fashion templates are archived without deleting historical records and administrator-uploaded logos are preserved",
+        "Module upgrade, automated tests, public endpoints, service health, log review, and project self-check pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; migration 19.0.2.0.0 archived 8 legacy templates, seeded 24 mechanical SKUs, and configured 24 manual Buy rules",
+        "Odoo shell: CATALOG=24 templates/24 variants/24 published/24 unique SKUs; 6 public and 6 internal mechanical categories; IMAGES_JPEG=24",
+        "Odoo shell: STOCK min=10 max=10 total=240; RULES=24 with Min=[5.0], Max=[20.0], trigger=['manual'], route=['buy']; LEGACY=8 archived and 0 published",
+        "curl: homepage, shop, first mechanical product, and hero asset returned HTTP 200; homepage contains the industrial headline, category imagery, and header wordmark",
+        "Odoo tests: 0 failed, 0 errors across 8 test methods and 10 reported test groups",
+        "./scripts/agent_check.sh: 30 passed, 0 failed; Odoo and PostgreSQL healthy; recent service logs clean"
+      ]
+    },
+    {
       "id": "E001",
       "title": "Clean Odoo 19 storefront foundation",
       "status": "done",

@@ -1,16 +1,18 @@
-# Tisoha eCommerce
+# Tisoha Cơ Khí
 
-Tisoha's clean Odoo 19 storefront is built on native `website_sale` and
-`website_sale_stock`. The custom module owns only project-specific
-branding, homepage content, styling, product categories, attributes,
-Vietnam/VND defaults, and a reproducible starter catalog. Every starter
-size/color variant begins with 10 units, inventory is tracked, and the
-native website cart prevents orders above available stock.
+Tisoha Cơ Khí is an Odoo 19 storefront for mechanical tools, workshop
+equipment, welding, measuring, consumables, and industrial safety. It
+uses native `website_sale` and `website_sale_stock`; the custom module
+owns only project-specific branding, homepage content, styling,
+categories, catalog data, Vietnam/VND defaults, and reproducible stock.
+Every starter SKU begins with 10 units and the native cart prevents
+orders above available stock.
 
-The starter catalog includes locally optimized Pexels photography.
-Source, photographer, license, and production-use notes are recorded in
-`docs/ASSET_NOTES.md`; replace these placeholders with owned product
-photography before commercial launch.
+The starter catalog contains 24 products across six categories with
+locally stored, project-generated photography. Generation prompts and
+production-use notes are recorded in `docs/ASSET_NOTES.md`; replace
+demo specifications and images with supplier-approved data before
+commercial launch.
 
 ## Quick start
 

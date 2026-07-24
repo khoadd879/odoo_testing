@@ -29,24 +29,26 @@ and no custom cart, checkout, payment, or order controller.
 
 It provides:
 
-- an inherited `website.homepage` template;
+- inherited homepage and header templates;
 - namespaced storefront SCSS;
-- original Tisoha logo/favicon assets and an owned hero image;
-- website categories;
-- Size and Color attributes;
-- eight starter product templates.
+- original Tisoha Cơ Khí logo/favicon assets and generated industrial
+  hero/category/product imagery;
+- six internal and six website categories;
+- 24 single-SKU starter product templates with unique references;
 - installation/migration helpers for company identity and reproducible
-  initial variant stock.
+  initial SKU stock;
 - installation/migration helpers for native Purchase and one manual
-  Buy replenishment rule per starter variant.
+  Buy replenishment rule per starter SKU.
+- inherited native sale, invoice, and delivery report templates.
 
 ## Product modeling
 
-Only Size and Color use `create_variant=always`. A template such as
-four sizes by two colors creates eight real `product.product` rows,
-allowing stock to be tracked per sellable SKU. Merchandising concepts
-such as collection, style, or occasion should use website categories,
-tags, or future non-variant fields.
+The starter catalog uses one `product.product` SKU per
+`product.template`. Mechanical options such as voltage, diameter,
+material, pack size, or model should create variants only when each
+combination is separately stocked, purchased, priced, or delivered.
+General classification remains in categories/tags so it does not
+create unnecessary SKU combinations.
 
 The starter records use Odoo 19's native `is_storable` field and
 `website_sale_stock`'s `allow_out_of_stock_order=False`. Stock is
@@ -54,10 +56,17 @@ initialized through standard `stock.quant` inventory adjustments in
 the main warehouse; no custom stock or cart model is introduced.
 
 Replenishment uses Odoo 19's native `stock.warehouse.orderpoint`.
-Each starter variant at `WH/Stock` has Min 5, Max 20, a manual trigger,
+Each starter SKU at `WH/Stock` has Min 5, Max 20, a manual trigger,
 and the standard `purchase_stock.route_warehouse0_buy` route. The
 project does not implement a custom procurement scheduler or purchase
 model. Manual mode is required until real vendor and cost data exists.
+
+The technical names `fashion_ecommerce`, `fashion_store`, and
+`odoo_fashion` are intentionally retained. Renaming an installed module
+or its external IDs would add migration risk without customer-facing
+benefit. The migration archives the eight previous fashion templates
+and their replenishment rules instead of deleting them, preserving any
+historical document references.
 
 ## Search decision
 

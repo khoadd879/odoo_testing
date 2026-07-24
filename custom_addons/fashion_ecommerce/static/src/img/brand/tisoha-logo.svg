@@ -1,25 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
-  <title id="title">Tisoha</title>
-  <desc id="desc">Tisoha wordmark with a terracotta circular T monogram.</desc>
-  <g fill="none" stroke="#A45A43">
-    <circle cx="205" cy="210" r="151" stroke-width="5"/>
-    <path d="M116 121 C151 94 258 94 294 121" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 360" role="img" aria-labelledby="title desc">
+  <title id="title">Tisoha Cơ Khí</title>
+  <desc id="desc">Industrial Tisoha wordmark with an amber hexagonal T monogram.</desc>
+  <g transform="translate(28 18)">
+    <path
+      d="M160 8 L292 84 L292 236 L160 312 L28 236 L28 84 Z"
+      fill="#111820"
+      stroke="#F3A712"
+      stroke-width="12"
+    />
+    <circle cx="160" cy="160" r="88" fill="none" stroke="#52616D" stroke-width="8"/>
+    <path d="M99 95 H221 V124 H178 V235 H142 V124 H99 Z" fill="#F3A712"/>
   </g>
   <text
-    x="205"
-    y="285"
-    fill="#1F1D1A"
-    font-family="'Cormorant Garamond', Garamond, Georgia, serif"
-    font-size="238"
-    font-weight="500"
-    text-anchor="middle">T</text>
+    x="390"
+    y="205"
+    fill="#111820"
+    font-family="DejaVu Sans, Arial, sans-serif"
+    font-size="150"
+    font-weight="800"
+    letter-spacing="14">TISOHA</text>
+  <rect x="400" y="242" width="138" height="9" fill="#F3A712"/>
   <text
-    x="420"
-    y="278"
-    fill="#1F1D1A"
-    font-family="'Cormorant Garamond', Garamond, Georgia, serif"
-    font-size="190"
-    font-weight="500"
-    letter-spacing="25">TISOHA</text>
+    x="565"
+    y="270"
+    fill="#52616D"
+    font-family="DejaVu Sans, Arial, sans-serif"
+    font-size="34"
+    font-weight="700"
+    letter-spacing="9">CƠ KHÍ &amp; DỤNG CỤ</text>
 </svg>

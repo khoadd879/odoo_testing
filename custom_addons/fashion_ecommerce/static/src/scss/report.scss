@@ -1,9 +1,9 @@
-$tisoha-ink: #292421;
-$tisoha-muted: #746b65;
-$tisoha-accent: #c98162;
-$tisoha-accent-soft: #f5e7de;
-$tisoha-paper: #fbf8f5;
-$tisoha-line: #dfd6cf;
+$tisoha-ink: #111820;
+$tisoha-muted: #52616d;
+$tisoha-accent: #f3a712;
+$tisoha-accent-soft: #fff3cf;
+$tisoha-paper: #f6f7f7;
+$tisoha-line: #d8dde0;
 
 .tisoha-report-header {
     color: $tisoha-ink;
@@ -197,12 +197,12 @@ $tisoha-line: #dfd6cf;
     .tisoha-product-thumb {
         background: $tisoha-paper;
         border: 1px solid $tisoha-line;
-        border-radius: 3px;
+        border-radius: 2px;
         float: left;
         height: 44px;
         margin: -3px 10px 0 0;
         object-fit: cover;
-        width: 34px;
+        width: 44px;
     }
 
     .o_total_table {

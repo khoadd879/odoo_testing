@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template
+        id="header_brand_with_name"
+        inherit_id="website.option_header_brand_logo"
+        name="Tisoha Header Logo and Name"
+    >
+        <xpath expr="//span[@t-field='website.logo']" position="after">
+            <span class="tm-header-wordmark">
+                <strong t-field="website.name"/>
+                <small>DỤNG CỤ &amp; THIẾT BỊ</small>
+            </span>
+        </xpath>
+    </template>
+</odoo>

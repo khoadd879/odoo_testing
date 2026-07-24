@@ -4,8 +4,8 @@
 
 1. Visitor lands on `/` and opens the catalog.
 2. Visitor browses `/shop` or a website category.
-3. Visitor opens a product and selects a valid size/color combination.
-4. Visitor adds a variant to the cart.
+3. Visitor opens a mechanical product and reviews its specification.
+4. Visitor adds the required SKU and quantity to the cart.
 5. Cart displays quantity, price, tax, and order total.
 6. Visitor enters contact and delivery information.
 7. Visitor selects an enabled delivery and payment method.
@@ -16,9 +16,11 @@
 ## MVP rules
 
 - Only published, saleable products appear publicly.
-- Size and color are real variants because they can affect stock.
-- Category and merchandising metadata must not create SKU variants.
-- Every starter size/color variant is stock-tracked; the website cart
+- Each starter product is currently one stock-tracked SKU with a unique
+  internal reference such as `TCK-CT-001`.
+- Brand, voltage, diameter, material, or pack size become variants only
+  when they are truly separate stocked and purchased SKUs.
+- Every starter SKU is stock-tracked; the website cart
   caps quantity to available stock and rejects an out-of-stock variant.
 - The storefront never invents stock, delivery dates, discounts, or
   payment status.
@@ -26,7 +28,7 @@
 
 ## Replenishment and purchasing
 
-1. Every starter size/color variant has a rule at `WH/Stock` with
+1. Every starter SKU has a rule at `WH/Stock` with
    Min `5`, Max `20`, trigger `Manual`, and route `Buy`.
 2. While forecast stock is at least 5, Odoo proposes no purchase.
 3. When forecast stock falls below 5, **Inventory → Operations →
@@ -44,6 +46,19 @@
 No vendor or purchase price is seeded. Until real vendor information
 is added, the rules remain safe replenishment proposals and must not
 be ordered.
+
+## Warehouse and fulfillment
+
+1. Sales or the online store confirms a valid customer order.
+2. Odoo reserves available stock and creates the delivery operation.
+3. Warehouse staff open **Inventory → Operations → Deliveries**, pick
+   the exact SKU and quantity, pack it, and hand it to the carrier.
+4. Warehouse staff validate the delivery only when the goods physically
+   leave stock.
+5. Sales/accounting creates or posts the customer invoice according to
+   the agreed payment policy; COD remains unpaid until money is received.
+6. Returns use Odoo's native return transfer so the physical quantity
+   and accounting document can be handled separately and audibly.
 
 ## Edge cases to verify later
 

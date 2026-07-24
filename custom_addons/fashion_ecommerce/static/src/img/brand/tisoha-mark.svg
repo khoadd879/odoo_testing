@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Tisoha monogram</title>
-  <desc id="desc">Terracotta circular mark containing a charcoal serif T.</desc>
-  <rect width="512" height="512" rx="104" fill="#F8F2E9"/>
-  <g fill="none" stroke="#A45A43">
-    <circle cx="256" cy="256" r="184" stroke-width="8"/>
-    <path d="M148 151 C194 116 318 116 364 151" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  <text
-    x="256"
-    y="348"
-    fill="#1F1D1A"
-    font-family="'Cormorant Garamond', Garamond, Georgia, serif"
-    font-size="294"
-    font-weight="500"
-    text-anchor="middle">T</text>
+  <title id="title">Tisoha mechanical monogram</title>
+  <desc id="desc">Amber hexagonal T mark on a charcoal industrial field.</desc>
+  <rect width="512" height="512" rx="76" fill="#111820"/>
+  <path
+    d="M256 58 L414 149 L414 331 L256 422 L98 331 L98 149 Z"
+    fill="none"
+    stroke="#F3A712"
+    stroke-width="18"
+  />
+  <circle cx="256" cy="240" r="110" fill="none" stroke="#52616D" stroke-width="12"/>
+  <path d="M176 153 H336 V194 H280 V338 H232 V194 H176 Z" fill="#F3A712"/>
 </svg>

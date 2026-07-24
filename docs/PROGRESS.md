@@ -4,6 +4,66 @@ Most recent entry first.
 
 ---
 
+## E005 — Tisoha mechanical storefront pivot — done
+
+### Scope
+
+Replace the customer-facing fashion demo with a coherent mechanical
+supply store while preserving native Odoo workflows, historical records,
+administrator-uploaded branding, and database upgrade safety.
+
+### Delivered
+
+- The visible identity is now `Tisoha Cơ Khí`, with an original
+  steel/amber mechanical logo, symbol-plus-text header, industrial hero,
+  category grid, metrics, and responsive storefront styling.
+- Six internal and website categories cover hand tools, power tools,
+  welding, measuring, cutting/abrasive consumables, and industrial
+  safety.
+- The active catalog contains 24 published, stock-tracked, purchasable
+  products with unique `TCK-*` references, VND prices, descriptions,
+  locally generated images, and PDF-safe JPEG derivatives.
+- Every mechanical SKU begins with 10 units in `WH/Stock`, blocks
+  overselling, and has a manual Buy rule with Min 5 and Max 20.
+- The eight previous fashion templates and their replenishment rules
+  are archived instead of deleted, preserving historical references.
+- The sale, invoice, and delivery templates now use the industrial
+  brand palette and mechanical copy.
+- Technical identifiers such as `fashion_ecommerce` remain unchanged
+  so the installed database and OEC.sh upgrade path remain safe.
+- Image generation prompts, output paths, and demo-asset limitations
+  are recorded in `docs/ASSET_NOTES.md`.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo installed version `19.0.2.0.0` and ran
+  the migration that archived `8` legacy templates, seeded `24`
+  mechanical SKUs, and configured `24` manual Buy rules.
+- Odoo shell: `CATALOG 24/24/24/24`, six expected public categories,
+  six expected internal categories, `24/24` JPEG product images, and
+  all 24 internal references are unique.
+- Odoo shell: stock Min/Max/Total is `10/10/240`; exactly `24` active
+  rules use Min `[5.0]`, Max `[20.0]`, trigger `manual`, and route `Buy`.
+- Odoo shell: all `8` legacy templates exist only as archived,
+  unpublished, non-saleable records.
+- Public HTTP: homepage, shop, first product, and hero asset returned
+  `200`; homepage HTML contains the mechanical headline, six category
+  images, and the live `tm-header-wordmark`.
+- Odoo tests: eight test methods, ten assertions groups, `0 failed`,
+  `0 errors`. Coverage includes public pages, catalog migration,
+  inventory/overselling, replenishment, identity, locale, and reports.
+- `./scripts/agent_check.sh`: `30 passed`, `0 failed`; Odoo and
+  PostgreSQL are healthy and recent service logs are clean.
+
+### Blockers
+
+No implementation blocker. Before real sales, replace demo
+specifications and prices with approved supplier data, add vendors and
+purchase costs, then configure delivery and payment providers under
+E002/E003.
+
+---
+
 ## E002D — Purchase and bulk replenishment rules — done
 
 ### Scope

@@ -1,83 +1,105 @@
 # Asset notes
 
-## Tisoha logo
+## Tisoha Cơ Khí identity
 
-- Output:
+- Horizontal logo:
   `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-logo.svg`
   and `.png`
-- Favicon/monogram:
+- Mark/favicon:
   `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-mark.svg`
   and `.png`
-- Design: original project artwork; charcoal serif wordmark with a
-  terracotta circular `T` monogram
-- Typeface used for the raster export: Cormorant Garamond Medium by
-  Christian Thalmann / the Cormorant Project Authors
-- Typeface source:
-  <https://github.com/CatharsisFonts/Cormorant>
-- License:
-  [SIL Open Font License 1.1](https://github.com/CatharsisFonts/Cormorant/blob/master/OFL.txt)
+- Design: original project artwork combining a hexagonal mechanical
+  form, stylized `T`, charcoal steel, and safety amber.
+- Header behavior: the native website logo is followed by the live
+  website name and the line `DỤNG CỤ & THIẾT BỊ`. This means an
+  administrator can upload a symbol-only logo and retain the text
+  wordmark beside it.
 
-No existing company or fashion-brand logo was copied. The editable SVG
-sources and production PNG exports are stored locally, so the website
-does not depend on a third-party logo or font service at runtime.
+No third-party company logo or trademark was copied. Upgrade migrations
+replace only an empty or known module-owned legacy logo; a logo uploaded
+by an administrator is preserved.
 
-## Homepage hero
+## Generated mechanical photography
 
-- Tool mode: built-in image generation
+Tool mode: built-in image generation. All active images are stored
+inside the module and have no runtime dependency on an image host.
+
+### Homepage hero
+
 - Output:
-  `custom_addons/fashion_ecommerce/static/src/img/hero-fashion.webp`
-- Format: WebP, 1710 × 920, 65 KB
-- Usage: homepage hero background
+  `custom_addons/fashion_ecommerce/static/src/img/mechanical/hero-mechanical.webp`
+- Format: WebP, 1710 × 920, approximately 102 KB
+- Final prompt:
 
-Final prompt:
+> Create a premium photorealistic wide hero for a Vietnamese mechanical
+> tools eCommerce website. Show two adult Southeast Asian workshop
+> professionals on the right, wearing realistic dark workwear and
+> safety equipment in a clean industrial workshop. Include subtle steel
+> shelving and mechanical tools, with generous darker negative space on
+> the left for Vietnamese headline text. Use charcoal, gunmetal, and
+> restrained safety-amber highlights, cinematic directional light,
+> authentic materials, and a trustworthy professional mood. No text,
+> logos, trademarks, watermark, distorted hands, or unsafe tool use.
 
-> Use case: photorealistic-natural. Asset type: Odoo fashion eCommerce
-> homepage hero image. Primary request: contemporary fashion editorial
-> featuring two adult models wearing refined everyday clothing, one
-> tailored neutral outfit and one relaxed dark outfit. Scene/backdrop:
-> minimal warm ivory studio with subtle architectural curves.
-> Style/medium: premium photorealistic fashion campaign photography,
-> natural fabric texture, realistic skin and restrained retouching.
-> Composition/framing: wide landscape composition; models grouped on
-> the right half; generous clean negative space on the left for website
-> headline and call-to-action; full outfits visible. Lighting/mood: soft
-> directional daylight, confident and welcoming, quiet luxury. Color
-> palette: ivory, charcoal, warm taupe, muted terracotta accents.
-> Constraints: original non-branded clothing; no text; no logos; no
-> trademarks; no watermark; no extra people; no distorted hands or
-> limbs.
+### Category and product set
 
-## Starter catalog photography
+Six generated 2 × 2 product sheets were cropped into the active
+category images and 24 individual product photographs. The final common
+prompt was:
 
-These locally stored WebP files are starter/demo photography sourced
-from Pexels. Pexels states that its photos may be used for free,
-modified, and used on eCommerce websites. Attribution is not required,
-but it is recorded here for traceability:
-<https://www.pexels.com/license/>.
+> Create a premium photorealistic 2 × 2 studio product grid for a
+> mechanical supply eCommerce catalog. Place one complete isolated
+> product in each equal square on a dark concrete or gunmetal surface,
+> centered with consistent three-quarter commercial lighting, realistic
+> metal and polymer texture, subtle safety-amber accents, and enough
+> margin for a clean square crop. No people, text, labels, brands,
+> trademarks, watermark, duplicate objects across cells, or clipped
+> products.
 
-| Local asset | Storefront use | Photographer | Source page |
-|---|---|---|---|
-| `products/linen-shirt.webp` | Áo sơ mi Linen | Bùi Hoàng Long | <https://www.pexels.com/photo/shirt-of-standing-man-17251247/> |
-| `products/essential-tee.webp` | Áo thun Essential | Daniel & Hannah Snipes | <https://www.pexels.com/photo/minimalist-fashion-flat-lay-of-white-t-shirt-37704838/> |
-| `products/relaxed-blazer.webp` | Blazer Relaxed | Serge Ans Kwadzo | <https://www.pexels.com/photo/photo-of-a-woman-wearing-blazer-11506072/> |
-| `products/wide-leg-trousers.webp` | Quần tây Ống suông | Yaroslav Chaadaev | <https://www.pexels.com/photo/model-posing-in-wide-leg-pants-8948833/> |
-| `products/everyday-chinos.webp` | Quần Kaki Everyday | Michael Burrows | <https://www.pexels.com/photo/person-wearing-khaki-pants-7129354/> |
-| `products/minimal-midi-dress.webp` | Đầm Midi Tối giản | Sarah | <https://www.pexels.com/photo/model-in-yellow-sleeveless-midi-dress-with-a-straw-shopping-bag-in-front-of-window-18683806/> |
-| `products/softline-skirt.webp` | Chân váy Softline | Narmin Aslanli | <https://www.pexels.com/photo/model-in-sweater-and-midi-skirt-19097370/> |
-| `products/canvas-tote.webp` | Túi Tote Canvas | Daniel & Hannah Snipes | <https://www.pexels.com/photo/woman-with-handmade-canvas-and-leather-tote-bag-35685407/> |
+The six subject prompts supplied to that common prompt were:
 
-Processing: each source was auto-oriented, center-cropped to 4:5,
-resized to 1200 × 1500, stripped of metadata, and encoded as WebP at
-quality 82. The same local assets are reused on the landing-page
-category cards so the storefront has no runtime dependency on Pexels.
+1. hand tools — wrench set, combination pliers, screwdriver set, and
+   machinist hammer;
+2. power tools — hammer drill, angle grinder, cut-off saw, and impact
+   wrench;
+3. welding — inverter welder, MIG welder, auto-darkening helmet, and
+   flux-core wire;
+4. measuring — digital caliper, digital multimeter, tape measure, and
+   laser distance meter;
+5. cutting/abrasive consumables — cutting disc set, flap disc, HSS drill
+   bit set, and hacksaw blade pack;
+6. safety — clear goggles, cut-resistant gloves, corded earplugs, and
+   steel-toe work boots.
 
-Each WebP also has a same-name `.jpg` derivative at 1200 × 1500,
-quality 88. Odoo uses the JPEG derivatives for native product image
-fields because the wkhtmltopdf build does not render WebP reliably.
-The JPEG files are format conversions of the listed sources and carry
-the same provenance and placeholder warning.
+Outputs:
 
-These are visual placeholders, not evidence of the exact item offered
-for sale and not an endorsement by any pictured person. Replace them
-with approved, owned photography before the commercial catalog is
-published under E002.
+- six 1200 × 1200 WebP category images under
+  `static/src/img/mechanical/categories/`;
+- 24 individual 1200 × 1200 WebP storefront images and same-name JPEG
+  report-safe derivatives under
+  `static/src/img/mechanical/products/`.
+
+The active file stems are:
+
+`wrench-set-14`, `combination-pliers-8`, `screwdriver-set-12`,
+`machinist-hammer-500g`, `hammer-drill-850w`, `angle-grinder-900w`,
+`cutoff-saw-355mm`, `impact-wrench-550nm`, `inverter-welder-250a`,
+`mig-welder-250a`, `auto-darkening-helmet`, `flux-core-wire-08mm`,
+`digital-caliper-150mm`, `digital-multimeter`, `tape-measure-5m`,
+`laser-distance-40m`, `cutting-disc-set-100mm`, `flap-disc-100mm`,
+`hss-drill-set-19`, `hacksaw-blades-300mm`, `safety-goggles`,
+`cut-resistant-gloves`, `corded-earplugs`, and `steel-toe-boots`.
+
+The images are representative demo assets, not proof of exact
+dimensions, certifications, included accessories, or supplier models.
+Before commercial launch, an operator must reconcile every image and
+description with the real item, supplier datasheet, warranty, and
+safety certification.
+
+## Archived legacy imagery
+
+Previous fashion hero/product assets remain in the repository only for
+safe database-upgrade compatibility. Their products are archived,
+unpublished, and absent from the active homepage/catalog. They can be
+removed in a later cleanup migration after historical databases no
+longer need the older external IDs.

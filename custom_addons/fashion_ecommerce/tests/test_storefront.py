@@ -2,6 +2,10 @@ import base64
 from typing import Any
 
 from odoo import Command
+from odoo.addons.fashion_ecommerce.hooks import (
+    LEGACY_FASHION_PRODUCT_XMLIDS,
+    PRODUCT_XMLIDS,
+)
 from odoo.tests import HttpCase, tagged
 
 
@@ -10,39 +14,63 @@ class TestStorefront(HttpCase):
     """Smoke tests for the public storefront."""
 
     def _seed_products(self) -> Any:
-        """Return only the eight starter templates owned by this module."""
+        """Return the 24 mechanical templates owned by this module."""
         return self.env["product.template"].browse([
-            self.env.ref("fashion_ecommerce.product_linen_shirt").id,
-            self.env.ref("fashion_ecommerce.product_essential_tee").id,
-            self.env.ref("fashion_ecommerce.product_relaxed_blazer").id,
-            self.env.ref("fashion_ecommerce.product_wide_leg_trousers").id,
-            self.env.ref("fashion_ecommerce.product_everyday_chinos").id,
-            self.env.ref("fashion_ecommerce.product_minimal_midi_dress").id,
-            self.env.ref("fashion_ecommerce.product_softline_skirt").id,
-            self.env.ref("fashion_ecommerce.product_canvas_tote").id,
+            self.env.ref(xmlid).id for xmlid in PRODUCT_XMLIDS
         ])
 
     def test_homepage_and_shop_are_public(self) -> None:
         homepage = self.url_open("/")
         self.assertEqual(homepage.status_code, 200)
-        self.assertIn("Trang phục đẹp", homepage.text)
+        self.assertIn("Thiết bị chuẩn", homepage.text)
+        self.assertIn("TISOHA CƠ KHÍ", homepage.text)
         self.assertIn("Tisoha", homepage.text)
-        self.assertIn("products/linen-shirt.webp", homepage.text)
-        self.assertIn("products/canvas-tote.webp", homepage.text)
+        self.assertIn("categories/hand-tools.webp", homepage.text)
+        self.assertIn("categories/safety.webp", homepage.text)
 
         shop = self.url_open("/shop")
         self.assertEqual(shop.status_code, 200)
-        self.assertIn("Áo sơ mi Linen", shop.text)
+        self.assertIn("Bộ cờ lê vòng miệng 14 chi tiết", shop.text)
 
     def test_seed_catalog_is_published(self) -> None:
         products = self._seed_products()
-        self.assertEqual(len(products), 8)
+        self.assertEqual(len(products), 24)
         self.assertTrue(all(products.mapped("is_published")))
         self.assertTrue(all(products.mapped("image_1920")))
+        self.assertEqual(len(set(products.mapped("default_code"))), 24)
         self.assertTrue(all(
             base64.b64decode(image).startswith(b"\xff\xd8\xff")
             for image in products.mapped("image_1920")
         ))
+
+    def test_mechanical_categories_and_legacy_catalog(self) -> None:
+        expected_categories = {
+            "Dụng cụ cầm tay",
+            "Dụng cụ điện",
+            "Thiết bị hàn",
+            "Đo lường",
+            "Vật tư cắt & mài",
+            "Bảo hộ lao động",
+        }
+        products = self._seed_products()
+        self.assertEqual(
+            set(products.public_categ_ids.mapped("name")),
+            expected_categories,
+        )
+        self.assertEqual(
+            set(products.categ_id.mapped("name")),
+            expected_categories,
+        )
+
+        for xmlid in LEGACY_FASHION_PRODUCT_XMLIDS:
+            legacy_product = self.env.ref(
+                xmlid,
+                raise_if_not_found=False,
+            )
+            if legacy_product:
+                self.assertFalse(legacy_product.active)
+                self.assertFalse(legacy_product.is_published)
+                self.assertFalse(legacy_product.sale_ok)
 
     def test_tisoha_brand_identity(self) -> None:
         company = self.env.ref("base.main_company")
@@ -54,7 +82,7 @@ class TestStorefront(HttpCase):
         self.assertFalse(company.street)
         self.assertEqual(company.city, "HCM")
         self.assertTrue(company.logo)
-        self.assertEqual(website.name, "Tisoha")
+        self.assertEqual(website.name, "Tisoha Cơ Khí")
         self.assertTrue(website.logo)
         self.assertTrue(website.favicon)
 
@@ -64,8 +92,8 @@ class TestStorefront(HttpCase):
             "fashion_ecommerce.external_layout_tisoha"
         )
         self.assertEqual(company.external_report_layout_id, expected_layout)
-        self.assertEqual(company.primary_color, "#292421")
-        self.assertEqual(company.secondary_color, "#C98162")
+        self.assertEqual(company.primary_color, "#111820")
+        self.assertEqual(company.secondary_color, "#F3A712")
 
         customer = self.env["res.partner"].create({
             "name": "Khách hàng mẫu Tisoha",
@@ -75,7 +103,7 @@ class TestStorefront(HttpCase):
             "country_id": self.env.ref("base.vn").id,
         })
         product = self.env.ref(
-            "fashion_ecommerce.product_linen_shirt"
+            "fashion_ecommerce.product_wrench_set_14"
         ).product_variant_ids[0]
         order = self.env["sale.order"].create({
             "partner_id": customer.id,
@@ -129,7 +157,7 @@ class TestStorefront(HttpCase):
             ("company_id", "=", company.id),
         ], limit=1)
 
-        self.assertEqual(len(variants), 56)
+        self.assertEqual(len(variants), 24)
         self.assertTrue(all(products.mapped("is_storable")))
         self.assertFalse(any(products.mapped("allow_out_of_stock_order")))
         self.assertTrue(all(products.mapped("show_availability")))
@@ -196,7 +224,7 @@ class TestStorefront(HttpCase):
             ]).state,
             "installed",
         )
-        self.assertEqual(len(orderpoints), 56)
+        self.assertEqual(len(orderpoints), 24)
         self.assertEqual(set(orderpoints.product_id.ids), set(variants.ids))
         self.assertTrue(all(products.mapped("purchase_ok")))
         self.assertEqual(set(orderpoints.mapped("product_min_qty")), {5.0})

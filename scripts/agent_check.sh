@@ -42,7 +42,16 @@ volume_exists() {
 url_contains() {
   local url="$1"
   local pattern="$2"
-  curl -fsS --max-time 15 "${url}" | grep -Fq "${pattern}"
+  local response_file
+  response_file="$(mktemp)"
+  if ! curl -fsS --max-time 15 -o "${response_file}" "${url}"; then
+    rm -f "${response_file}"
+    return 1
+  fi
+  grep -Fq "${pattern}" "${response_file}"
+  local result=$?
+  rm -f "${response_file}"
+  return "${result}"
 }
 
 no_legacy_mount() {
@@ -70,25 +79,25 @@ frontend_css_is_valid() {
     return 1
   fi
 
-  grep -Fq "hero-fashion.webp" "${css_file}" &&
+  grep -Fq "hero-mechanical.webp" "${css_file}" &&
     ! grep -Eq "CSS error message|css_error_message" "${css_file}"
   local result=$?
   rm -f "${homepage_file}" "${css_file}"
   return "${result}"
 }
 
-eight_product_assets_exist() {
+mechanical_product_assets_exist() {
   [ "$(
-    find custom_addons/fashion_ecommerce/static/src/img/products \
+    find custom_addons/fashion_ecommerce/static/src/img/mechanical/products \
       -maxdepth 1 -type f -name '*.webp' | wc -l
-  )" -eq 8 ]
+  )" -eq 24 ]
 }
 
-eight_pdf_safe_product_assets_exist() {
+mechanical_pdf_safe_product_assets_exist() {
   [ "$(
-    find custom_addons/fashion_ecommerce/static/src/img/products \
+    find custom_addons/fashion_ecommerce/static/src/img/mechanical/products \
       -maxdepth 1 -type f -name '*.jpg' | wc -l
-  )" -eq 8 ]
+  )" -eq 24 ]
 }
 
 shop_renders_product_images() {
@@ -97,7 +106,7 @@ shop_renders_product_images() {
       grep -o '/web/image/product.product/[^"?]*' |
       sort -u |
       wc -l
-  )" -eq 8 ]
+  )" -ge 20 ]
 }
 
 section "Project files"
@@ -105,15 +114,16 @@ check "AGENTS.md" test -f AGENTS.md
 check "feature list" test -f docs/FEATURE_LIST.json
 check "progress log" test -f docs/PROGRESS.md
 check "storefront manifest" test -f custom_addons/fashion_ecommerce/__manifest__.py
-check "owned hero image" test -f custom_addons/fashion_ecommerce/static/src/img/hero-fashion.webp
+check "owned mechanical hero image" test -f \
+  custom_addons/fashion_ecommerce/static/src/img/mechanical/hero-mechanical.webp
 check "Tisoha logo assets" test -f \
   custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-logo.png
 check "Tisoha PDF report templates" test -f \
   custom_addons/fashion_ecommerce/report/tisoha_report_templates.xml
 check "Tisoha PDF report styles" test -f \
   custom_addons/fashion_ecommerce/static/src/scss/report.scss
-check "eight local product images" eight_product_assets_exist
-check "eight PDF-safe product images" eight_pdf_safe_product_assets_exist
+check "24 local mechanical product images" mechanical_product_assets_exist
+check "24 PDF-safe mechanical product images" mechanical_pdf_safe_product_assets_exist
 check "legacy AI module inactive" test ! -d custom_addons/fashion_ai_sales
 
 section "Compose"
@@ -128,13 +138,15 @@ section "Public storefront"
 check "homepage reachable" curl -fsS -o /dev/null --max-time 15 http://localhost:8070/
 check "shop reachable" curl -fsS -o /dev/null --max-time 15 http://localhost:8070/shop
 check "product detail reachable" curl -fsS -o /dev/null --max-time 15 \
-  http://localhost:8070/shop/ao-so-mi-linen-2
-check "new homepage copy present" url_contains http://localhost:8070/ "Trang phục đẹp"
-check "Tisoha brand present" url_contains http://localhost:8070/ "Tisoha"
+  http://localhost:8070/shop/tck-ct-001-bo-co-le-vong-mieng-14-chi-tiet-10
+check "mechanical homepage copy present" url_contains http://localhost:8070/ "Thiết bị chuẩn"
+check "Tisoha Mechanical brand present" url_contains http://localhost:8070/ "Tisoha Cơ Khí"
+check "header wordmark present" url_contains http://localhost:8070/ "tm-header-wordmark"
 check "landing category photography present" url_contains \
-  http://localhost:8070/ "products/linen-shirt.webp"
-check "starter product present" url_contains http://localhost:8070/shop "Áo sơ mi Linen"
-check "shop renders eight product images" shop_renders_product_images
+  http://localhost:8070/ "mechanical/categories/hand-tools.webp"
+check "starter mechanical product present" url_contains \
+  http://localhost:8070/shop "Bộ cờ lê vòng miệng"
+check "shop renders product images" shop_renders_product_images
 check "VND price present" url_contains http://localhost:8070/shop "₫"
 check "frontend CSS and hero valid" frontend_css_is_valid
 check "chatbot absent" bash -c \

@@ -121,7 +121,7 @@
         >
             <div class="tisoha-document-kicker">
                 <span>BÁO GIÁ / SALES ORDER</span>
-                <small>Tisoha fashion essentials</small>
+                <small>Tisoha mechanical supply</small>
             </div>
         </xpath>
         <xpath
@@ -157,7 +157,7 @@
         >
             <div class="tisoha-document-kicker">
                 <span>HÓA ĐƠN / INVOICE</span>
-                <small>Tisoha fashion essentials</small>
+                <small>Tisoha mechanical supply</small>
             </div>
         </xpath>
         <xpath
@@ -193,7 +193,7 @@
         >
             <div class="tisoha-document-kicker">
                 <span>PHIẾU GIAO HÀNG / DELIVERY</span>
-                <small>Checked, packed and ready</small>
+                <small>Đã kiểm, đóng gói và sẵn sàng giao</small>
             </div>
         </xpath>
         <xpath
