@@ -1,64 +1,53 @@
 # Verification
 
-## Per-feature verification
-
-Every feature must end with a fresh run of:
+## E001 commands
 
 ```bash
-./scripts/agent_check.sh
-```
-
-and an evidence block appended to `docs/PROGRESS.md`:
-
-```
-### <feature id> — <YYYY-MM-DD HH:MM>
-- commands run:
-  - ...
-- observed output (excerpt):
-  - ...
-- acceptance criteria: pass / fail (per item)
-- blocker: none | <description>
-```
-
-## Standard verification commands
-
-```bash
-# Stack health
+docker compose -p odoo_fashion config
+docker compose -p odoo_fashion up -d db
+./scripts/update-module.sh fashion_ecommerce --install
+docker compose -p odoo_fashion up -d odoo
 docker compose -p odoo_fashion ps
+
+curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:8070/
+curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:8070/shop
+
 docker compose -p odoo_fashion logs --tail=200 odoo
-
-# Odoo reachability
-curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:8070/web/login
-
-# Module update
-./scripts/update-module.sh fashion_ai_sales --install
-
-# Isolation
-docker ps --format '{{.Names}}' | grep -qx odoo-document-ai
-docker network ls --format '{{.Name}}' | grep -qx odoo_default
-ls /home/khoa/Company/odoo/docker-compose.yml   # legacy file must exist
-
-# Self check
 ./scripts/agent_check.sh
 ```
 
-## What "logs are clean" means
+Run module tests with the public server temporarily stopped so
+`HttpCase` can bind its own HTTP port:
 
-No line matching:
-
+```bash
+docker compose -p odoo_fashion stop odoo
+docker compose -p odoo_fashion run --rm odoo \
+  odoo -d fashion_store --config=/etc/odoo/odoo.conf \
+  --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/custom_addons \
+  -u fashion_ecommerce --test-enable \
+  --test-tags /fashion_ecommerce --stop-after-init
+docker compose -p odoo_fashion up -d odoo
 ```
-Traceback (most recent call last):
-CRITICAL
-odoo.addons.<our_module> ... ERROR
-```
 
-within the last 200 log lines. Werkzeug access logs are fine.
+## Database checks
 
-## How a feature is marked done
+Use Odoo shell or PostgreSQL to verify:
 
-`docs/FEATURE_LIST.json` `features[i].status` becomes `"done"` only
-after:
-1. `agent_check.sh` exit code is 0.
-2. The corresponding PROGRESS entry is present.
-3. Every acceptance criterion in the feature has a real "pass" note
-   (not "should pass").
+- module `fashion_ecommerce` is installed;
+- exactly eight project-owned `product.template` records exist;
+- all eight are published;
+- Size has four values and Color has five values;
+- only Size and Color generate variants.
+- the default company country is Vietnam and its currency is VND.
+
+## Completion gate
+
+Do not mark E001 done unless:
+
+- the stack is healthy;
+- module installation succeeds;
+- homepage/shop/product pages return HTTP 200;
+- homepage contains the new copy and no chatbot DOM/route;
+- product and variant counts match fresh database evidence;
+- logs are clean;
+- `agent_check.sh` exits 0.

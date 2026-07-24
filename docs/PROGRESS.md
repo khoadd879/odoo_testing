@@ -1,152 +1,71 @@
 # Progress
 
-Format: most recent entry on top.
+Most recent entry first.
 
 ---
 
-## F001 — Isolated Odoo project bootstrap — 2026-07-07
+## E001 — Clean Odoo 19 storefront foundation — done
 
-### Summary
-Created the repo harness and stood up an isolated Docker Compose project
-(`odoo_fashion`) for the Fashion AI Sales project on host port `8070`.
-The legacy Odoo project (`/home/khoa/Company/odoo`, compose project
-`odoo`) was **not** touched.
+### Scope
 
-### Files created
-- `AGENTS.md`
-- `README.md`
-- `docker-compose.yml` (project name `name: odoo_fashion`, ports 8070/8073)
-- `odoo.conf` (addons_path points at `/mnt/custom_addons`)
-- `.env.example`
-- `scripts/agent_check.sh`
-- `scripts/update-module.sh`
-- `docs/PROJECT_BRIEF.md`, `docs/BUSINESS_FLOW.md`,
-  `docs/ODOO_ARCHITECTURE.md`, `docs/CHATBOT_BEHAVIOR.md`,
-  `docs/CRM_LEAD_SCHEMA.md`, `docs/VERIFICATION.md`,
-  `docs/FEATURE_LIST.json`
-- `custom_addons/.gitkeep` (placeholder; module arrives in F002/F004)
+Reset only the isolated `odoo_fashion` project after verified backups,
+remove the previous AI/CRM module from the active repo, and create a
+native Odoo 19 eCommerce foundation.
 
-### Commands run
-| # | Command | Result |
-|---|---------|--------|
-| 1 | `pwd && ls -la` | empty repo confirmed |
-| 2 | `docker ps` | legacy `odoo-document-ai` still running on 9100 |
-| 3 | `docker network ls` | `odoo_default` (legacy) intact |
-| 4 | `docker compose -p odoo_fashion config --quiet` | CONFIG_OK |
-| 5 | `docker compose -p odoo_fashion up -d` | Odoo + DB started (pulled `odoo:17.0`, `postgres:15`) |
-| 6 | `curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:8070/web/login` | 303 (redirect to DB manager) |
-| 6b | `curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:8070/web/database/manager` | 200 |
-| 7 | `docker compose -p odoo_fashion ps` | `odoo_fashion_app` (healthy) + `odoo_fashion_db` (healthy) |
-| 8 | `docker compose -p odoo_fashion logs --tail=200 odoo \| grep -E "Traceback\|CRITICAL\|ERROR"` | (empty) NO_TRACEBACK |
-| 9 | `./scripts/agent_check.sh` | Passed: 15  Failed: 0 |
+### Backup evidence — 2026-07-24
 
-### Observed output excerpts
-```
-NAME               IMAGE         SERVICE   STATUS                    PORTS
-odoo_fashion_app   odoo:17.0     odoo      Up (healthy)              0.0.0.0:8070->8069/tcp, 0.0.0.0:8073->8072/tcp
-odoo_fashion_db    postgres:15   db        Up (healthy)              5432/tcp
-```
+Backup directory:
+`/home/khoa/Company/odoo_testing_backups/20260724_092700`
 
-```
-docker ps --format '{{.Names}}' | sort
-odoo-document-ai
-odoo_fashion_app
-odoo_fashion_db
+| Archive | Size | SHA-256 |
+|---|---:|---|
+| `repository-full.tar.gz` | 332 KB | `7a1735aa177bbf6421861e83de8e2e75e4a868cc1da5c517140a483dd1bdbf85` |
+| `odoo_fashion_db.tar.gz` | 35 MB | `3903c625fd1475d62fff60f120513615be365a996edf240957c9892a30b6bea4` |
+| `odoo_fashion_data.tar.gz` | 3.3 MB | `d63ccf7915cec05f336d66ac75617076386cb7d064ec8a237c73c5e298965f2c` |
 
-docker volume ls (project-named)
-odoo_fashion_db
-odoo_fashion_data
+All three archives passed `gzip -t`; tar listings confirmed repository,
+PostgreSQL data, and Odoo filestore content.
 
-docker network ls (odoo*)
-odoo_default            (legacy)
-odoo_fashion_default    (new, isolated)
-```
+### Reset evidence
 
-### Acceptance criteria
-- [x] `docker compose -p odoo_fashion up -d` succeeds
-- [x] `http://localhost:8070/web/login` returns 200
-- [x] `docker compose -p odoo_fashion ps` shows `odoo` and `db` running
-- [x] Legacy `odoo-document-ai` container still running, `odoo_default` network still present
-- [x] No shared volumes — `odoo_fashion_db` and `odoo_fashion_data` are project-named
+- `docker volume rm odoo_fashion_db odoo_fashion_data` removed exactly
+  the two project-owned volumes.
+- A following filtered `docker volume ls` returned no matching volume.
+- The previous `fashion_ai_sales` module and root tests were moved into
+  the timestamped backup directory.
 
-### Isolation evidence
-```
-$ docker ps --format '{{.Names}}' | sort
-odoo-document-ai
-odoo_fashion_app
-odoo_fashion_db
+### Delivered
 
-$ docker volume ls | grep -E 'odoo_fashion|odoo' | sort
-local     odoo_fashion_db
-local     odoo_fashion_data
-(legacy project keeps its own anonymous / named volumes; we did not touch them)
-```
+- New module: `custom_addons/fashion_ecommerce`
+- Native dependencies: `website_sale`, `website_sale_stock`
+- New homepage, responsive SCSS, owned hero asset, four categories,
+  size/color attributes, and eight published starter products.
+- Default company locale is Vietnam with VND storefront prices.
+- Odoo 19 and PostgreSQL 15 are healthy under `odoo_fashion`.
 
-## F002 — Fashion eCommerce setup — 2026-07-07
+### Verification evidence — 2026-07-24
 
-### Summary
-Scaffolded the `fashion_ai_sales` module (depends on `website_sale`),
-created DB `fashion_ai_sales`, installed native `website`, `website_sale`,
-`sale_management`, `crm`, `contacts`, and seeded 20 fashion product
-templates with size / color / style / occasion attributes (133 variants
-total). `/shop` renders 20 product cards; product detail pages render.
-
-### Files created / changed
-- `custom_addons/fashion_ai_sales/__manifest__.py` — depends `website_sale, product, sale`, assets dict, version `19.0.1.0.0`
-- `custom_addons/fashion_ai_sales/__init__.py`
-- `custom_addons/fashion_ai_sales/data/product_attributes.xml` — Size (XS..XXL), Color (Black/White/Beige/Navy/Red/Pink), Style (Basic/Elegant/Streetwear/Minimal/Formal), Occasion (Work/Party/Casual/Wedding/Sport)
-- `custom_addons/fashion_ai_sales/data/product_seed.xml` — 20 products across Áo, Quần, Váy & Đầm, Áo khoác, Phụ kiện
-- `odoo.conf` — `db_name = fashion_ai_sales`, `http_port` (was `xmlrpc_port`, removed in v19), `dbfilter = False`
-- `.gitignore`
-- `git init` in repo (per request)
-
-### Commands run
-| # | Command | Result |
-|---|---------|--------|
-| 1 | `docker exec odoo_fashion_db psql -c "CREATE DATABASE fashion_ai_sales OWNER odoo"` | OK |
-| 2 | `odoo -d fashion_ai_sales -i website,website_sale,sale_management,crm,contacts --without-demo=True --stop-after-init --no-http` | 83 modules loaded, 0 errors |
-| 3 | `odoo -d fashion_ai_sales -i fashion_ai_sales --without-demo=True --stop-after-init --no-http` | module installed, 2024 queries, 0 traceback |
-| 4 | `psql -c "SELECT count(*) FROM product_template WHERE active=true"` | 21 (1 base + 20 seed) |
-| 5 | `psql -c "SELECT count(*) FROM product_product"` | 133 variants |
-| 6 | `curl -fsS -o /tmp/shop.html http://localhost:8070/shop` | HTTP 200, 133459 bytes, 20 product cards |
-| 7 | `curl -fsSL http://localhost:8070/shop/ao-thun-basic-2` | HTTP 200, `<title>Áo thun basic | My Website</title>` |
-| 8 | `curl -fsSL http://localhost:8070/shop/dam-du-tiec-den-8` | HTTP 200 |
-| 9 | `curl -fsSL http://localhost:8070/shop/ao-blazer-cong-so-10` | HTTP 200 |
-| 10 | `curl -fsSL http://localhost:8070/shop/giay-the-thao-21` | HTTP 200 |
-| 11 | `./scripts/agent_check.sh` | Passed: 15  Failed: 0 |
-
-### Acceptance criteria
-- [x] `/shop` renders (HTTP 200, 20 product cards visible)
-- [x] All seeded products are visible (`grep -c data-product-template-id` → 20)
-- [x] Product detail page renders (verified on 4 different products)
-
-### Observed output excerpts
-```
-$ psql -c "SELECT name, state FROM ir_module_module WHERE name = 'fashion_ai_sales';"
-       name       |   state
-------------------+-----------
- fashion_ai_sales | installed
-
-$ psql -c "SELECT count(*) FROM product_template WHERE active=true;"
- templates
------------
-        21
-$ psql -c "SELECT count(*) FROM product_product;"
- variants
-----------
-      133
-
-$ grep -c data-product-template-id /tmp/shop.html
-20
-```
-
-### Issues encountered + fixes
-- Odoo 19 dropped `xmlrpc_port` config key (renamed to `http_port`). Fixed in `odoo.conf`.
-- Odoo 19 manifest `assets` must be a dict, not a list. First boot raised `AttributeError: 'list' object has no attribute 'get'` in `Manifest.for_addon(addon)['assets'].get(...)`. Fixed in `__manifest__.py`.
-- Container user `uid=101` needed `HOME=/var/lib/odoo` + `XDG_DATA_HOME` env or Odoo would try to create `/.local/share/Odoo/sessions` at root. Fixed in `docker-compose.yml`.
-
-### Next feature
-F003 — CRM pipeline for AI leads (seed stages: New AI Lead → Needs Contact → Contacted → Quotation Sent → Won / Lost).
+- Module install: exit `0`; `fashion_ecommerce` loaded successfully.
+- Odoo shell: `MODULE_STATE=installed`, `PRODUCT_TEMPLATES=8`,
+  `PUBLISHED=8`, `VARIANTS=56`.
+- Locale: `COMPANY_COUNTRY=VN`, `COMPANY_CURRENCY=VND`,
+  `VND_ACTIVE=True`.
+- Public HTTP: `/`, `/shop`, hero asset, and a product detail returned
+  `200`; shop contained eight cards and prices ending in `₫`.
+- Frontend CSS: bundle compiled successfully and contains `fe-home`
+  plus `hero-fashion.webp`.
+- Odoo tests: three test methods, `0 failed`, `0 errors`.
+- `./scripts/agent_check.sh`: `21 passed`, `0 failed`.
+- `docker compose -p odoo_fashion ps`: Odoo and PostgreSQL healthy.
 
 ### Blockers
-None.
+
+None open. Resolved during verification:
+
+- `PermissionError: '/.local'` at `2026-07-24 02:41:06`: Compose forced
+  the wrong numeric Odoo user. Removed the override and recreated only
+  the incomplete `fashion_store` database.
+- `no such option: --admin-passwd`: Odoo 19 no longer accepts that CLI
+  option. Removed it; the master password remains in `odoo.conf`.
+- `Incompatible units: 'vh' and 'px'`: Sass evaluated a CSS `min()`.
+  Replaced it with `82vh`; the final asset bundle compiles cleanly.

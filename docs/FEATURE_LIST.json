@@ -1,133 +1,71 @@
 {
-  "project": "fashion_ai_sales",
+  "project": "fashion_ecommerce",
   "compose_project": "odoo_fashion",
+  "database": "fashion_store",
   "host_odoo_url": "http://localhost:8070",
   "features": [
     {
-      "id": "F001",
-      "title": "Isolated Odoo project bootstrap",
-      "description": "Stand up a Docker Compose project named odoo_fashion on host port 8070 with its own DB volume and filestore. Must not touch the legacy odoo project.",
+      "id": "E001",
+      "title": "Clean Odoo 19 storefront foundation",
       "status": "done",
       "owner": "agent",
       "acceptance": [
-        "docker compose -p odoo_fashion up -d succeeds",
-        "http://localhost:8070/web/database/manager responds 200",
-        "docker compose -p odoo_fashion ps shows odoo and db running",
-        "Legacy odoo project (compose project `odoo`) is still running and untouched",
-        "No shared volumes with the legacy project"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "F002",
-      "title": "Fashion eCommerce setup",
-      "description": "Use native website_sale. Seed 10-20 fashion products with category/size/color/style/occasion.",
-      "status": "done",
-      "owner": "agent",
-      "acceptance": [
-        "/shop renders",
-        "All seeded products are visible",
-        "Product detail page renders for each seeded product"
+        "Legacy repository state, PostgreSQL volume, and Odoo filestore are backed up and archives pass integrity checks",
+        "Only odoo_fashion_db and odoo_fashion_data are reset; /home/khoa/Company/odoo remains untouched",
+        "Odoo 19 and PostgreSQL 15 run under compose project odoo_fashion",
+        "fashion_ecommerce installs cleanly with native website_sale and website_sale_stock",
+        "GET / and GET /shop return HTTP 200",
+        "Homepage contains the new storefront hero and no chatbot widget",
+        "Eight starter product templates are published and product detail pages render",
+        "Size and color variants exist without style/occasion SKU explosion",
+        "The default company uses Vietnam and VND, and storefront prices render with the dong symbol",
+        "agent_check.sh exits 0 and recent Odoo logs contain no new traceback or critical entry"
       ],
       "evidence": [
-        "psql: 21 product_template rows, 133 product_product rows",
-        "curl /shop => HTTP 200, 133459 bytes, 20 product cards",
-        "curl /shop/ao-thun-basic-2 => HTTP 200, title 'Áo thun basic | My Website'",
-        "curl /shop/dam-du-tiec-den-8, /shop/ao-blazer-cong-so-10, /shop/giay-the-thao-21 => all HTTP 200",
-        "agent_check.sh => Passed: 15 Failed: 0"
+        "Backup directory /home/khoa/Company/odoo_testing_backups/20260724_092700; repository, PostgreSQL, and filestore archives passed gzip/tar integrity checks with SHA-256 recorded in docs/PROGRESS.md",
+        "./scripts/update-module.sh fashion_ecommerce --install: exit 0; fashion_ecommerce loaded with 81 modules",
+        "Odoo shell: MODULE_STATE=installed, PRODUCT_TEMPLATES=8, PUBLISHED=8, VARIANTS=56, WEBSITE=Fashion Store",
+        "Odoo shell: COMPANY_COUNTRY=VN, COMPANY_CURRENCY=VND, VND_ACTIVE=True",
+        "curl: GET /, GET /shop, hero asset, and product /shop/ao-so-mi-linen-2 returned HTTP 200; shop rendered 8 product cards and VND prices",
+        "Asset check: web.assets_frontend compiled without CSS fallback and contains fe-home plus hero-fashion.webp",
+        "Odoo test run: 0 failed, 0 errors across 3 test methods",
+        "./scripts/agent_check.sh: 21 passed, 0 failed; both services healthy"
       ]
     },
     {
-      "id": "F003",
-      "title": "CRM pipeline for AI leads",
-      "description": "Add AI-specific lead stages via fashion_ai_sales data file.",
+      "id": "E002",
+      "title": "Commercial catalog and product photography",
       "status": "pending",
-      "owner": "agent",
+      "owner": "unassigned",
       "acceptance": [
-        "Stages present: New AI Lead, Needs Contact, Contacted, Quotation Sent, Won, Lost",
-        "Salesperson can move a lead across stages",
-        "A quotation can be created from a lead"
+        "Final categories and product data are approved",
+        "Each published product has owned product photography, SKU, price, and description",
+        "Variant-level stock data is reproducible"
       ],
       "evidence": []
     },
     {
-      "id": "F004",
-      "title": "Extend crm.lead with AI context",
-      "description": "Inherit crm.lead and add the x_ai_* fields documented in ODOO_ARCHITECTURE.md.",
+      "id": "E003",
+      "title": "Checkout, delivery, and payment configuration",
       "status": "pending",
-      "owner": "agent",
+      "owner": "unassigned",
       "acceptance": [
-        "Lead form shows AI context section without breaking native CRM form",
-        "Module update succeeds with -u fashion_ai_sales",
-        "No traceback in logs after upgrade"
+        "Guest checkout creates a sale order",
+        "At least one delivery method is selectable",
+        "A test payment flow reaches order confirmation",
+        "Failure and cancellation paths are verified"
       ],
       "evidence": []
     },
     {
-      "id": "F005",
-      "title": "Website chatbot UI",
-      "description": "Embed a chatbot widget on every public page. Public users (no login) can send messages.",
+      "id": "E004",
+      "title": "Mobile, accessibility, and SEO hardening",
       "status": "pending",
-      "owner": "agent",
+      "owner": "unassigned",
       "acceptance": [
-        "Chatbot visible on / and /shop",
-        "Sending a message reaches the controller and returns a reply",
-        "No traceback in Odoo logs"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "F006",
-      "title": "AI product recommendation",
-      "description": "Assistant recommends only products that exist in the Odoo catalog.",
-      "status": "pending",
-      "owner": "agent",
-      "acceptance": [
-        "Returned product names exist in product.product",
-        "Each recommendation includes price",
-        "Each recommendation has a one-line reason",
-        "Assistant never invents a product"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "F007",
-      "title": "Chatbot creates CRM lead",
-      "description": "When the visitor shares name + phone, create res.partner (if needed) and crm.lead with AI context.",
-      "status": "pending",
-      "owner": "agent",
-      "acceptance": [
-        "Lead appears in stage New AI Lead or Needs Contact",
-        "Lead has name, phone, budget, occasion, style, size, color, recommended products, chat summary",
-        "Source = AI Chatbot",
-        "Lead list is not publicly exposed"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "F008",
-      "title": "Sales follow-up activity",
-      "description": "Auto-create mail.activity on the new lead for sales to call/message.",
-      "status": "pending",
-      "owner": "agent",
-      "acceptance": [
-        "Activity 'Call/message AI fashion lead' visible on the lead",
-        "Due date today or tomorrow",
-        "Activity note includes phone, need, products, follow-up hint",
-        "Salesperson can mark the activity done"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "F009",
-      "title": "End-to-end demo",
-      "description": "Documented runnable demo from /shop to quotation.",
-      "status": "pending",
-      "owner": "agent",
-      "acceptance": [
-        "docs/DEMO_SCRIPT.md exists",
-        "Demo data seeds are reproducible",
-        "Full flow runs from a fresh DB"
+        "Homepage, catalog, product, cart, and checkout pass mobile review",
+        "Keyboard navigation and focus states are usable",
+        "Product metadata and sitemap behavior are verified"
       ],
       "evidence": []
     }

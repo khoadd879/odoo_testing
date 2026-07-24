@@ -1,19 +1,19 @@
 name: odoo_fashion
 
-# Isolated Odoo stack for the Fashion AI Sales project.
+# Isolated Odoo stack for the Fashion eCommerce project.
 # Project name: odoo_fashion  (NEVER reuse the legacy `odoo` project name)
 # Host ports:  8070 (Odoo web), 8073 (longpolling), 5433 (postgres debug),
 #              9001 (reserved for the AI sidecar, added in a later feature).
 
 services:
   db:
-    image: postgres:15
+    image: ${POSTGRES_IMAGE:-postgres:15}
     container_name: odoo_fashion_db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=odoo
-      - POSTGRES_PASSWORD=odoo
-      - POSTGRES_DB=postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo_fashion_local}
+      POSTGRES_DB: postgres
     volumes:
       # Project-scoped named volumes. Do NOT mount anything from
       # /home/khoa/Company/odoo/ here — that would couple the projects.
@@ -30,21 +30,16 @@ services:
     #   - "5433:5432"
 
   odoo:
-    image: odoo:19.0
+    image: ${ODOO_IMAGE:-odoo:19.0}
     container_name: odoo_fashion_app
-    user: "101:101"
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
-      - HOST=db
-      - USER=odoo
-      - PASSWORD=odoo
-      - HOME=/var/lib/odoo
-      - XDG_DATA_HOME=/var/lib/odoo/.local/share
-      - XDG_CONFIG_HOME=/var/lib/odoo/.local/share
-      - XDG_CACHE_HOME=/var/lib/odoo/.local/share
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD:-odoo_fashion_local}
     volumes:
       # Project-scoped Odoo filestore. Independent from the legacy project.
       - odoo_fashion_data:/var/lib/odoo
@@ -58,7 +53,7 @@ services:
     command:
       - odoo
       - --config=/etc/odoo/odoo.conf
-      - --dev=reload,qweb,werkzeug,xml
+      - --db_password=${POSTGRES_PASSWORD:-odoo_fashion_local}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8069/web/login"]
       interval: 20s

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="attribute_size" model="product.attribute">
+            <field name="name">Kích cỡ</field>
+            <field name="display_type">radio</field>
+            <field name="create_variant">always</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="attribute_size_s" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_size"/>
+            <field name="name">S</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="attribute_size_m" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_size"/>
+            <field name="name">M</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="attribute_size_l" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_size"/>
+            <field name="name">L</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="attribute_size_xl" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_size"/>
+            <field name="name">XL</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="attribute_color" model="product.attribute">
+            <field name="name">Màu sắc</field>
+            <field name="display_type">color</field>
+            <field name="create_variant">always</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="attribute_color_black" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_color"/>
+            <field name="name">Đen</field>
+            <field name="html_color">#171717</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="attribute_color_white" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_color"/>
+            <field name="name">Trắng</field>
+            <field name="html_color">#F5F3EE</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="attribute_color_beige" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_color"/>
+            <field name="name">Be</field>
+            <field name="html_color">#C8B79D</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="attribute_color_navy" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_color"/>
+            <field name="name">Xanh navy</field>
+            <field name="html_color">#1D2A3A</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="attribute_color_terracotta" model="product.attribute.value">
+            <field name="attribute_id" ref="attribute_color"/>
+            <field name="name">Đỏ đất</field>
+            <field name="html_color">#A45A42</field>
+            <field name="sequence">50</field>
+        </record>
+    </data>
+</odoo>

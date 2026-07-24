@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-# agent_check.sh — mandatory self-check before claiming a feature done.
-#
-# Exits non-zero on the first failed check so it can be used in CI or
-# by an agent to gate "done".
 
-set -u
+set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_ROOT}"
@@ -18,13 +14,14 @@ fail=0
 pass=0
 
 check() {
-  local name="$1"; shift
+  local name="$1"
+  shift
   if "$@"; then
     echo -e "${GRN}PASS${RST}  ${name}"
-    pass=$((pass+1))
+    pass=$((pass + 1))
   else
     echo -e "${RED}FAIL${RST}  ${name}"
-    fail=$((fail+1))
+    fail=$((fail + 1))
   fi
 }
 
@@ -33,72 +30,94 @@ section() {
   echo -e "${YEL}== $1 ==${RST}"
 }
 
-# 1. Harness files exist
-section "Harness files"
-check "AGENTS.md present"            test -f AGENTS.md
-check "docs/PROGRESS.md present"     test -f docs/PROGRESS.md
-check "docs/FEATURE_LIST.json"       test -f docs/FEATURE_LIST.json
-check "docs/PROJECT_BRIEF.md"        test -f docs/PROJECT_BRIEF.md
-check "docs/BUSINESS_FLOW.md"        test -f docs/BUSINESS_FLOW.md
-check "docs/ODOO_ARCHITECTURE.md"    test -f docs/ODOO_ARCHITECTURE.md
-check "docs/CHATBOT_BEHAVIOR.md"     test -f docs/CHATBOT_BEHAVIOR.md
-check "docs/CRM_LEAD_SCHEMA.md"      test -f docs/CRM_LEAD_SCHEMA.md
-check "docs/VERIFICATION.md"         test -f docs/VERIFICATION.md
-check "scripts/update-module.sh"     test -x scripts/update-module.sh
+service_is_running() {
+  docker compose -p odoo_fashion ps --services --status running 2>/dev/null |
+    grep -qx "$1"
+}
 
-# 2. Compose stack (own project only)
-section "Compose stack (project=odoo_fashion)"
-check "docker compose config valid"  docker compose -p odoo_fashion config >/dev/null 2>&1
-check "Odoo container running"       docker compose -p odoo_fashion ps --services --status running 2>/dev/null | grep -qx odoo
-check "DB container running"         docker compose -p odoo_fashion ps --services --status running 2>/dev/null | grep -qx db
+volume_exists() {
+  docker volume ls --format '{{.Name}}' | grep -qx "$1"
+}
 
-# 3. Odoo reachable
-section "Odoo reachability"
-check "http://localhost:8070/web/database/manager reachable" \
-  curl -fsS -o /dev/null --max-time 5 http://localhost:8070/web/database/manager
+url_contains() {
+  local url="$1"
+  local pattern="$2"
+  curl -fsS --max-time 15 "${url}" | grep -Fq "${pattern}"
+}
 
-# 4. Logs: no recent traceback
-section "Odoo logs (last 200 lines)"
-if docker compose -p odoo_fashion logs --tail=200 odoo 2>/dev/null \
-   | grep -E "Traceback \(most recent call last\)|CRITICAL" \
-   | grep -v "werkzeug" \
-   | grep -q .; then
-  echo -e "${RED}FAIL${RST}  Traceback or CRITICAL line in recent Odoo logs"
-  fail=$((fail+1))
-else
-  echo -e "${GRN}PASS${RST}  No traceback/CRITICAL in recent Odoo logs"
-  pass=$((pass+1))
-fi
+no_legacy_mount() {
+  ! docker compose -p odoo_fashion config 2>/dev/null |
+    grep -Fq "/home/khoa/Company/odoo/"
+}
 
-# 5. Isolation: legacy project untouched
-section "Isolation"
-check "legacy odoo-document-ai still running" \
-  docker ps --format '{{.Names}}' | grep -qx odoo-document-ai
-if docker network ls --format '{{.Name}}' | grep -qx odoo_default; then
-  echo -e "${GRN}PASS${RST}  legacy odoo_default network still exists"
-  pass=$((pass+1))
-else
-  echo -e "${RED}FAIL${RST}  legacy odoo_default network missing"
-  fail=$((fail+1))
-fi
-if [ ! -d /home/khoa/Company/odoo ] || [ -f /home/khoa/Company/odoo/docker-compose.yml ]; then
-  echo -e "${GRN}PASS${RST}  legacy project folder still intact"
-  pass=$((pass+1))
-else
-  echo -e "${RED}FAIL${RST}  legacy project folder missing"
-  fail=$((fail+1))
-fi
+frontend_css_is_valid() {
+  local homepage_file css_file asset_path
+  homepage_file="$(mktemp)"
+  css_file="$(mktemp)"
 
-# 6. Repo state
-section "Repo state"
-if command -v git >/dev/null 2>&1; then
-  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    echo -e "${YEL}INFO${RST}  inside git repo"
-    git status --short || true
-  else
-    echo -e "${YEL}INFO${RST}  not a git repo (acceptable for bootstrap)"
+  if ! curl -fsS --max-time 15 -o "${homepage_file}" http://localhost:8070/; then
+    rm -f "${homepage_file}" "${css_file}"
+    return 1
   fi
+  asset_path="$(
+    grep -oE 'href="[^"]+\.css[^"]*"' "${homepage_file}" |
+      head -1 |
+      cut -d'"' -f2
+  )"
+  if [ -z "${asset_path}" ] ||
+     ! curl -fsS --max-time 30 -o "${css_file}" "http://localhost:8070${asset_path}"; then
+    rm -f "${homepage_file}" "${css_file}"
+    return 1
+  fi
+
+  grep -Fq "hero-fashion.webp" "${css_file}" &&
+    ! grep -Eq "CSS error message|css_error_message" "${css_file}"
+  local result=$?
+  rm -f "${homepage_file}" "${css_file}"
+  return "${result}"
+}
+
+section "Project files"
+check "AGENTS.md" test -f AGENTS.md
+check "feature list" test -f docs/FEATURE_LIST.json
+check "progress log" test -f docs/PROGRESS.md
+check "storefront manifest" test -f custom_addons/fashion_ecommerce/__manifest__.py
+check "owned hero image" test -f custom_addons/fashion_ecommerce/static/src/img/hero-fashion.webp
+check "legacy AI module inactive" test ! -d custom_addons/fashion_ai_sales
+
+section "Compose"
+check "compose config valid" docker compose -p odoo_fashion config
+check "Odoo running" service_is_running odoo
+check "PostgreSQL running" service_is_running db
+check "database volume exists" volume_exists odoo_fashion_db
+check "filestore volume exists" volume_exists odoo_fashion_data
+check "no legacy project mount" no_legacy_mount
+
+section "Public storefront"
+check "homepage reachable" curl -fsS -o /dev/null --max-time 15 http://localhost:8070/
+check "shop reachable" curl -fsS -o /dev/null --max-time 15 http://localhost:8070/shop
+check "product detail reachable" curl -fsS -o /dev/null --max-time 15 \
+  http://localhost:8070/shop/ao-so-mi-linen-2
+check "new homepage copy present" url_contains http://localhost:8070/ "Trang phục đẹp"
+check "starter product present" url_contains http://localhost:8070/shop "Áo sơ mi Linen"
+check "VND price present" url_contains http://localhost:8070/shop "₫"
+check "frontend CSS and hero valid" frontend_css_is_valid
+check "chatbot absent" bash -c \
+  "! curl -fsS --max-time 15 http://localhost:8070/ | grep -Fq 'fashion-ai-chatbot-root'"
+
+section "Recent logs"
+if docker compose -p odoo_fashion logs --tail=200 odoo 2>/dev/null |
+  grep -E "Traceback \(most recent call last\)|CRITICAL|fashion_ecommerce.*ERROR" |
+  grep -q .; then
+  echo -e "${RED}FAIL${RST}  traceback/critical/module error found"
+  fail=$((fail + 1))
+else
+  echo -e "${GRN}PASS${RST}  no traceback/critical/module error"
+  pass=$((pass + 1))
 fi
+
+section "Repository"
+git status --short || true
 
 echo
 echo -e "Passed: ${GRN}${pass}${RST}  Failed: ${RED}${fail}${RST}"

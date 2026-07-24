@@ -1,0 +1,263 @@
+$fe-ink: #171717;
+$fe-ivory: #f5f1e9;
+$fe-stone: #d8d0c3;
+$fe-clay: #a45a42;
+$fe-muted: #6f6a63;
+
+.fe-home {
+    color: $fe-ink;
+    background: #fff;
+
+    .fe-eyebrow {
+        display: inline-block;
+        margin-bottom: 1rem;
+        color: $fe-clay;
+        font-size: .76rem;
+        font-weight: 700;
+        letter-spacing: .18em;
+    }
+
+    h1,
+    h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+        letter-spacing: -.035em;
+        line-height: .98;
+    }
+
+    h1 {
+        max-width: 650px;
+        font-size: clamp(3rem, 6.8vw, 6.4rem);
+    }
+
+    h2 {
+        font-size: clamp(2.3rem, 4vw, 4.2rem);
+    }
+}
+
+.fe-hero {
+    display: flex;
+    min-height: 82vh;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(245, 241, 233, .98) 0%, rgba(245, 241, 233, .88) 35%, rgba(245, 241, 233, 0) 61%),
+        url("/fashion_ecommerce/static/src/img/hero-fashion.webp") center center / cover no-repeat;
+
+    &__content {
+        max-width: 670px;
+        padding: 7rem 0;
+
+        p {
+            max-width: 560px;
+            margin: 2rem 0;
+            color: #47433f;
+            font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+            line-height: 1.75;
+        }
+    }
+}
+
+.fe-btn-primary,
+.fe-btn-secondary {
+    padding: .9rem 1.4rem;
+    border-radius: 0;
+    font-weight: 650;
+}
+
+.fe-btn-primary {
+    border: 1px solid $fe-ink;
+    color: #fff;
+    background: $fe-ink;
+
+    &:hover,
+    &:focus {
+        border-color: $fe-clay;
+        color: #fff;
+        background: $fe-clay;
+    }
+}
+
+.fe-btn-secondary {
+    border: 1px solid rgba($fe-ink, .35);
+    color: $fe-ink;
+    background: rgba(255, 255, 255, .45);
+
+    &:hover,
+    &:focus {
+        border-color: $fe-ink;
+        color: $fe-ink;
+        background: #fff;
+    }
+}
+
+.fe-benefits {
+    padding: 2.25rem 0;
+    border-top: 1px solid rgba($fe-ink, .1);
+    border-bottom: 1px solid rgba($fe-ink, .1);
+    background: $fe-ivory;
+}
+
+.fe-benefit {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+
+    &__index {
+        color: $fe-clay;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+    }
+
+    strong {
+        display: block;
+        margin-bottom: .25rem;
+        font-size: .98rem;
+    }
+
+    p {
+        margin: 0;
+        color: $fe-muted;
+        font-size: .9rem;
+    }
+}
+
+.fe-categories {
+    padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.fe-section-heading {
+    display: flex;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    a {
+        padding-bottom: .35rem;
+        border-bottom: 1px solid rgba($fe-ink, .4);
+        color: $fe-ink;
+        text-decoration: none;
+    }
+}
+
+.fe-category {
+    display: flex;
+    min-height: 330px;
+    padding: 1.5rem;
+    flex-direction: column;
+    color: $fe-ink;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover,
+    &:focus {
+        color: inherit;
+        box-shadow: 0 1.5rem 3.5rem rgba(23, 23, 23, .12);
+        transform: translateY(-6px);
+    }
+
+    span {
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+    }
+
+    strong {
+        margin-top: auto;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+        font-weight: 500;
+    }
+
+    small {
+        margin-top: .55rem;
+        opacity: .74;
+    }
+
+    &--sand {
+        background: #ded0bb;
+    }
+
+    &--ink {
+        color: #fff;
+        background: #1d2936;
+    }
+
+    &--clay {
+        color: #fff;
+        background: $fe-clay;
+    }
+
+    &--stone {
+        background: $fe-stone;
+    }
+}
+
+.fe-story {
+    padding: clamp(5rem, 9vw, 8rem) 0;
+    color: #fff;
+    background: $fe-ink;
+
+    .fe-eyebrow {
+        color: #dca58f;
+    }
+
+    p {
+        max-width: 760px;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, .74);
+        font-size: clamp(1.05rem, 1.7vw, 1.32rem);
+        line-height: 1.8;
+    }
+}
+
+.fe-text-link {
+    padding-bottom: .4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .45);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        border-bottom-color: #fff;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .fe-hero {
+        min-height: 720px;
+        align-items: flex-end;
+        background:
+            linear-gradient(0deg, rgba(245, 241, 233, .98) 0%, rgba(245, 241, 233, .82) 46%, rgba(245, 241, 233, .12) 75%),
+            url("/fashion_ecommerce/static/src/img/hero-fashion.webp") 68% center / cover no-repeat;
+
+        &__content {
+            padding: 15rem 0 4rem;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .fe-home h1 {
+        font-size: clamp(2.75rem, 14vw, 4.4rem);
+    }
+
+    .fe-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fe-category {
+        min-height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fe-category {
+        transition: none;
+    }
+}

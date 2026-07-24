@@ -3,39 +3,37 @@
 # odoo_fashion stack.
 #
 # Usage:
-#   ./scripts/update-module.sh <module_name> [--install]
+#   ./scripts/update-module.sh [module_name] [--install]
 #
 # Examples:
-#   ./scripts/update-module.sh fashion_ai_sales             # upgrade only
-#   ./scripts/update-module.sh fashion_ai_sales --install   # install on first run
+#   ./scripts/update-module.sh fashion_ecommerce             # upgrade only
+#   ./scripts/update-module.sh fashion_ecommerce --install   # install on first run
 
 set -eu
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_ROOT}"
 
-MODULE="${1:-}"
+MODULE="${1:-fashion_ecommerce}"
 INSTALL_FLAG="${2:-}"
 
-if [ -z "${MODULE}" ]; then
-  echo "Usage: $0 <module_name> [--install]" >&2
-  exit 2
-fi
-
-ADDONS_PATH="/mnt/custom_addons"
-
-echo ">> Updating module '${MODULE}' in odoo_fashion stack"
+ADDONS_PATH="/usr/lib/python3/dist-packages/odoo/addons,/mnt/custom_addons"
+DATABASE="fashion_store"
 
 if [ "${INSTALL_FLAG}" = "--install" ]; then
-  docker compose -p odoo_fashion exec -T odoo \
-    odoo -d fashion_ai_sales \
+  echo ">> Installing module '${MODULE}' into '${DATABASE}'"
+  docker compose -p odoo_fashion run --rm odoo \
+      odoo -d "${DATABASE}" \
+         --config=/etc/odoo/odoo.conf \
          --addons-path="${ADDONS_PATH}" \
          -i "${MODULE}" \
          --stop-after-init \
          --no-http
 else
+  echo ">> Updating module '${MODULE}' in the running stack"
   docker compose -p odoo_fashion exec -T odoo \
-    odoo -d fashion_ai_sales \
+      odoo -d "${DATABASE}" \
+         --config=/etc/odoo/odoo.conf \
          --addons-path="${ADDONS_PATH}" \
          -u "${MODULE}" \
          --stop-after-init \

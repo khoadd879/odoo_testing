@@ -1,43 +1,32 @@
-# Business Flow
+# eCommerce Business Flow
 
-## Visitor journey (happy path)
+## Customer journey
 
-1. **Landing.** Visitor arrives on `/` or `/shop` from an ad, social, or
-   search. Sees product grid and the chatbot widget.
-2. **Browse.** Visitor clicks through product detail pages (native
-   `/shop/product/<slug>`). No chatbot intervention required.
-3. **Chat.** Visitor opens the chatbot. The assistant greets in
-   Vietnamese by default and asks what occasion they are shopping for.
-4. **Qualify.** The assistant asks only what is missing: size, color,
-   style, budget. Asks one short question at a time.
-5. **Recommend.** The assistant proposes 2–4 products that exist in the
-   Odoo catalog, each with name, price, and a one-line reason.
-6. **Intent.** When the visitor signals buying intent ("can a sales
-   person call me?", "I want to order", "is this available in store?"),
-   the assistant asks for **name** and **phone number** (email optional).
-7. **Lead.** The controller creates:
-   - `res.partner` (if new) with phone, name.
-   - `crm.lead` with AI context fields populated and stage `New AI Lead`.
-   - `mail.activity` for the sales team: "Call/message AI fashion lead".
-8. **Handoff.** The assistant thanks the visitor and confirms a sales
-   person will reach out. Visitor may continue browsing.
-9. **Sales follow-up.** A salesperson opens the lead, sees the full
-   chat context and recommended products, then either:
-   - Closes the activity after a call / message, or
-   - Creates a quotation from the lead.
+1. Visitor lands on `/` and opens the catalog.
+2. Visitor browses `/shop` or a website category.
+3. Visitor opens a product and selects a valid size/color combination.
+4. Visitor adds a variant to the cart.
+5. Cart displays quantity, price, tax, and order total.
+6. Visitor enters contact and delivery information.
+7. Visitor selects an enabled delivery and payment method.
+8. Odoo confirms the sale order.
+9. Inventory and delivery workflows continue in native Odoo.
+10. Customer can review the order through the portal when enabled.
 
-## Edge cases the assistant must handle
+## MVP rules
 
-| Case | Behavior |
-|------|----------|
-| Visitor asks for an item not in the catalog | Apologize, offer closest match. **Never invent a product.** |
-| Visitor refuses to share phone | Offer to keep chatting; do not create a lead. |
-| Visitor gives name only | Still create the lead with `phone = False`; sales will ask for phone. |
-| Same phone in last 24h | Reuse the existing open lead and append the new chat summary. |
-| Visitor is rude or abusive | Stay polite, offer to escalate to a human. |
+- Only published, saleable products appear publicly.
+- Size and color are real variants because they can affect stock.
+- Category and merchandising metadata must not create SKU variants.
+- The storefront never invents stock, delivery dates, discounts, or
+  payment status.
+- Checkout, order creation, and stock reservation stay native.
 
-## Non-goals for the chatbot
+## Edge cases to verify later
 
-- It is **not** a checkout. It does not place orders.
-- It is **not** an admin tool. It cannot see other customers' data.
-- It is **not** a payment handler. Sales closes the deal.
+- out-of-stock variant
+- guest checkout
+- failed or cancelled payment
+- invalid delivery address
+- return/refund
+- abandoned cart

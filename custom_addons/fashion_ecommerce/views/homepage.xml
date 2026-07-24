@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage_storefront" inherit_id="website.homepage" name="Fashion eCommerce Homepage">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <div class="fe-home">
+                <section class="fe-hero" aria-label="Bộ sưu tập thời trang tối giản">
+                    <div class="container">
+                        <div class="fe-hero__content">
+                            <span class="fe-eyebrow">BỘ SƯU TẬP ĐẦU MÙA</span>
+                            <h1>Trang phục đẹp bắt đầu từ sự thoải mái.</h1>
+                            <p>
+                                Những thiết kế dễ mặc, chất liệu chọn lọc và bảng màu
+                                tinh giản cho nhịp sống mỗi ngày.
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="/shop" class="btn fe-btn-primary">Mua sắm ngay</a>
+                                <a href="#fe-categories" class="btn fe-btn-secondary">Khám phá danh mục</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="fe-benefits" aria-label="Cam kết mua sắm">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-md-4">
+                                <div class="fe-benefit">
+                                    <span class="fe-benefit__index">01</span>
+                                    <div>
+                                        <strong>Chất liệu chọn lọc</strong>
+                                        <p>Ưu tiên cảm giác mặc và độ bền lâu dài.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="fe-benefit">
+                                    <span class="fe-benefit__index">02</span>
+                                    <div>
+                                        <strong>Đổi trả rõ ràng</strong>
+                                        <p>Chính sách minh bạch trước khi bạn đặt hàng.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="fe-benefit">
+                                    <span class="fe-benefit__index">03</span>
+                                    <div>
+                                        <strong>Thanh toán an toàn</strong>
+                                        <p>Checkout native của Odoo, sẵn sàng tích hợp nhà cung cấp.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="fe-categories" class="fe-categories">
+                    <div class="container">
+                        <div class="fe-section-heading">
+                            <div>
+                                <span class="fe-eyebrow">DANH MỤC</span>
+                                <h2>Chọn theo nhịp sống của bạn</h2>
+                            </div>
+                            <a href="/shop">Xem toàn bộ sản phẩm <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_tops'))" class="fe-category fe-category--sand">
+                                    <span>01</span>
+                                    <strong>Áo</strong>
+                                    <small>Sơ mi, áo thun, blazer</small>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_bottoms'))" class="fe-category fe-category--ink">
+                                    <span>02</span>
+                                    <strong>Quần</strong>
+                                    <small>Phom suông và kaki hằng ngày</small>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_dresses'))" class="fe-category fe-category--clay">
+                                    <span>03</span>
+                                    <strong>Váy &amp; Đầm</strong>
+                                    <small>Tối giản, mềm mại, linh hoạt</small>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_accessories'))" class="fe-category fe-category--stone">
+                                    <span>04</span>
+                                    <strong>Phụ kiện</strong>
+                                    <small>Điểm hoàn thiện cho trang phục</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="fe-story">
+                    <div class="container">
+                        <div class="row align-items-center g-5">
+                            <div class="col-12 col-lg-5">
+                                <span class="fe-eyebrow">CÁCH CHÚNG TÔI XÂY TỦ ĐỒ</span>
+                                <h2>Ít món hơn. Nhiều cách mặc hơn.</h2>
+                            </div>
+                            <div class="col-12 col-lg-7">
+                                <p>
+                                    Storefront mới tập trung vào những món nền tảng có thể phối
+                                    cùng nhau. Mỗi sản phẩm dùng biến thể kích cỡ và màu sắc
+                                    native của Odoo, để giá, tồn kho và đơn hàng luôn nhất quán.
+                                </p>
+                                <a href="/shop" class="fe-text-link">Khám phá bộ sưu tập <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>
