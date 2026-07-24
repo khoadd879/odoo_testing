@@ -5,6 +5,27 @@
   "host_odoo_url": "http://localhost:8070",
   "features": [
     {
+      "id": "E006",
+      "title": "Owner-supplied Tisoha logo",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "The supplied transparent PNG is used as the company, report, website, and favicon source",
+        "The Tisoha Cơ Khí wordmark remains visible beside the logo on desktop and mobile",
+        "The existing database receives the logo through an upgrade migration",
+        "Logo provenance, outputs, dimensions, and SHA-256 are documented",
+        "Module upgrade, automated tests, visual review, and public logo endpoint checks pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; migration 19.0.2.0.1 applied the owner-supplied logo to company, website, favicon, and reports",
+        "Odoo shell: module version 19.0.2.0.1; company and website decoded logo SHA-256 both equal e7878d6d388c0f415a443e130a5c7b340d2c1c3b231f906014e65b4be5673a25",
+        "Website logo endpoint returned a transparent 40x40 PNG",
+        "Headless Chrome visual review passed for desktop 1440x1000 and mobile 390x844",
+        "Odoo tests: 0 failed, 0 errors across 8 test methods, including exact logo bytes and report rendering",
+        "./scripts/agent_check.sh: 30 passed, 0 failed; services healthy and recent Odoo logs clean"
+      ]
+    },
+    {
       "id": "E005",
       "title": "Tisoha mechanical storefront pivot",
       "status": "done",

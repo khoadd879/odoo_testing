@@ -25,7 +25,7 @@ docker compose -p odoo_fashion up -d odoo
 
 ## Mechanical storefront checks
 
-After upgrading to `19.0.2.0.0`, verify:
+After upgrading to `19.0.2.0.1`, verify:
 
 - the website name is `Tisoha Cơ Khí`;
 - the industrial hero and header wordmark render;

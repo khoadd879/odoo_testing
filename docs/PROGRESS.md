@@ -4,6 +4,50 @@ Most recent entry first.
 
 ---
 
+## E006 — Owner-supplied Tisoha logo — done
+
+### Scope
+
+Replace the generated mechanical mark with the exact transparent PNG
+supplied by the owner and apply it consistently across Odoo.
+
+### Delivered
+
+- The supplied 40 × 40 transparent PNG is now the company/report logo,
+  website logo, and favicon source.
+- The website header continues to render `Tisoha Cơ Khí` beside the
+  symbol on desktop and mobile.
+- The obsolete generated SVG marks were removed so there is only one
+  active logo source.
+- Upgrade migration `19.0.2.0.1` intentionally applies the requested
+  logo once; future upgrades recognize it as module-owned and continue
+  preserving later administrator uploads.
+- Source path, output paths, dimensions, processing mode, and SHA-256
+  are recorded in `docs/ASSET_NOTES.md`.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo ran migration `19.0.2.0.1` and logged
+  that the owner-supplied logo was applied to company, website, favicon,
+  and reports.
+- Odoo shell: module installed at `19.0.2.0.1`; decoded company and
+  website logo SHA-256 both equal
+  `e7878d6d388c0f415a443e130a5c7b340d2c1c3b231f906014e65b4be5673a25`.
+- Native website logo endpoint returned a transparent 40 × 40 PNG.
+- Headless Chrome desktop and mobile screenshots confirmed the gold
+  logo and adjacent `Tisoha Cơ Khí` wordmark render correctly.
+- Odoo tests: eight test methods, `0 failed`, `0 errors`; identity tests
+  compare company and website logo bytes to the project asset, and
+  report tests render all three document families.
+- `./scripts/agent_check.sh`: `30 passed`, `0 failed`; both services are
+  healthy and recent Odoo logs contain no traceback or module error.
+
+### Blockers
+
+None.
+
+---
+
 ## E005 — Tisoha mechanical storefront pivot — done
 
 ### Scope

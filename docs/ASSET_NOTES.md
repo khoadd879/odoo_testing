@@ -2,22 +2,24 @@
 
 ## Tisoha Cơ Khí identity
 
-- Horizontal logo:
-  `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-logo.svg`
-  and `.png`
-- Mark/favicon:
-  `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-mark.svg`
-  and `.png`
-- Design: original project artwork combining a hexagonal mechanical
-  form, stylized `T`, charcoal steel, and safety amber.
+- Company/report logo:
+  `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-logo.png`
+- Website mark/favicon:
+  `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-mark.png`
+- Source: owner-supplied `/home/khoa/Downloads/download.png`.
+- Format: exact 40 × 40 transparent PNG, SHA-256
+  `e7878d6d388c0f415a443e130a5c7b340d2c1c3b231f906014e65b4be5673a25`.
+- Processing mode: deterministic source reuse; no AI generation prompt
+  or visual modification was used.
 - Header behavior: the native website logo is followed by the live
   website name and the line `DỤNG CỤ & THIẾT BỊ`. This means an
   administrator can upload a symbol-only logo and retain the text
   wordmark beside it.
 
-No third-party company logo or trademark was copied. Upgrade migrations
-replace only an empty or known module-owned legacy logo; a logo uploaded
-by an administrator is preserved.
+The `19.0.2.0.1` migration intentionally applies this user-requested
+logo once to the company, website, favicon, and PDF reports. Later
+upgrades recognize it as module-owned and continue preserving any new
+administrator upload.
 
 ## Generated mechanical photography
 

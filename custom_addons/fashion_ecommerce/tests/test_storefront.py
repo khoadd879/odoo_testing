@@ -7,6 +7,7 @@ from odoo.addons.fashion_ecommerce.hooks import (
     PRODUCT_XMLIDS,
 )
 from odoo.tests import HttpCase, tagged
+from odoo.tools import file_open
 
 
 @tagged("post_install", "-at_install")
@@ -85,6 +86,13 @@ class TestStorefront(HttpCase):
         self.assertEqual(website.name, "Tisoha Cơ Khí")
         self.assertTrue(website.logo)
         self.assertTrue(website.favicon)
+        with file_open(
+            "fashion_ecommerce/static/src/img/brand/tisoha-mark.png",
+            "rb",
+        ) as logo_file:
+            expected_logo = logo_file.read()
+        self.assertEqual(base64.b64decode(company.logo), expected_logo)
+        self.assertEqual(base64.b64decode(website.logo), expected_logo)
 
     def test_polished_sales_reports_render(self) -> None:
         company = self.env.ref("base.main_company")
