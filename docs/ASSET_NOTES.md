@@ -1,4 +1,4 @@
-# Generated asset notes
+# Asset notes
 
 ## Homepage hero
 
@@ -25,3 +25,32 @@ Final prompt:
 > Constraints: original non-branded clothing; no text; no logos; no
 > trademarks; no watermark; no extra people; no distorted hands or
 > limbs.
+
+## Starter catalog photography
+
+These locally stored WebP files are starter/demo photography sourced
+from Pexels. Pexels states that its photos may be used for free,
+modified, and used on eCommerce websites. Attribution is not required,
+but it is recorded here for traceability:
+<https://www.pexels.com/license/>.
+
+| Local asset | Storefront use | Photographer | Source page |
+|---|---|---|---|
+| `products/linen-shirt.webp` | Áo sơ mi Linen | Bùi Hoàng Long | <https://www.pexels.com/photo/shirt-of-standing-man-17251247/> |
+| `products/essential-tee.webp` | Áo thun Essential | Daniel & Hannah Snipes | <https://www.pexels.com/photo/minimalist-fashion-flat-lay-of-white-t-shirt-37704838/> |
+| `products/relaxed-blazer.webp` | Blazer Relaxed | Serge Ans Kwadzo | <https://www.pexels.com/photo/photo-of-a-woman-wearing-blazer-11506072/> |
+| `products/wide-leg-trousers.webp` | Quần tây Ống suông | Yaroslav Chaadaev | <https://www.pexels.com/photo/model-posing-in-wide-leg-pants-8948833/> |
+| `products/everyday-chinos.webp` | Quần Kaki Everyday | Michael Burrows | <https://www.pexels.com/photo/person-wearing-khaki-pants-7129354/> |
+| `products/minimal-midi-dress.webp` | Đầm Midi Tối giản | Sarah | <https://www.pexels.com/photo/model-in-yellow-sleeveless-midi-dress-with-a-straw-shopping-bag-in-front-of-window-18683806/> |
+| `products/softline-skirt.webp` | Chân váy Softline | Narmin Aslanli | <https://www.pexels.com/photo/model-in-sweater-and-midi-skirt-19097370/> |
+| `products/canvas-tote.webp` | Túi Tote Canvas | Daniel & Hannah Snipes | <https://www.pexels.com/photo/woman-with-handmade-canvas-and-leather-tote-bag-35685407/> |
+
+Processing: each source was auto-oriented, center-cropped to 4:5,
+resized to 1200 × 1500, stripped of metadata, and encoded as WebP at
+quality 82. The same local assets are reused on the landing-page
+category cards so the storefront has no runtime dependency on Pexels.
+
+These are visual placeholders, not evidence of the exact item offered
+for sale and not an endorsement by any pictured person. Replace them
+with approved, owned photography before the commercial catalog is
+published under E002.

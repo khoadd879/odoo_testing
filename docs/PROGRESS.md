@@ -4,6 +4,51 @@ Most recent entry first.
 
 ---
 
+## E002A — Starter catalog and landing photography — done
+
+### Scope
+
+Add licensed starter photography to all eight project-owned products
+and the landing-page category grid without changing the final
+commercial catalog scope in E002.
+
+### Delivered
+
+- Eight Pexels source photos were downloaded once, normalized to
+  1200 × 1500 WebP assets, and stored locally in the module.
+- Every starter `product.template` now uses its corresponding photo
+  through native Odoo `image_1920`.
+- Fresh installs load the images from `products.xml`; the
+  `19.0.1.1.0` migration fills only empty images on an existing
+  database, preserving administrator uploads.
+- Four landing-page category cards now render responsive local photos
+  with readable overlays, descriptive alt text, dimensions, and lazy
+  loading.
+- Source page, photographer, license, and production-use warning are
+  recorded in `docs/ASSET_NOTES.md`.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo ran
+  `fashion_ecommerce: Running upgrade [19.0.1.1.0>] post-migrate`.
+- Odoo shell: `MODULE_VERSION=19.0.1.1.0`,
+  `PRODUCTS=8 WITH_IMAGES=8`; every product image contained non-empty
+  binary data.
+- Public HTTP: all eight static WebP assets and all eight native
+  `/web/image/product.product/.../image_1024` URLs returned `200`.
+- Landing HTML contains four distinct local category photo paths.
+- Odoo tests: `0 failed`, `0 errors` across three test methods.
+- `./scripts/agent_check.sh`: 24 passed, 0 failed.
+- `docker compose -p odoo_fashion ps`: Odoo and PostgreSQL healthy.
+
+### Blockers
+
+None. E002 remains pending because these stock photos are placeholders;
+final owned product photography, approved SKU data, and reproducible
+variant stock are still required.
+
+---
+
 ## E001 — Clean Odoo 19 storefront foundation — done
 
 ### Scope

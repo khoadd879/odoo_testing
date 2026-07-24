@@ -77,12 +77,29 @@ frontend_css_is_valid() {
   return "${result}"
 }
 
+eight_product_assets_exist() {
+  [ "$(
+    find custom_addons/fashion_ecommerce/static/src/img/products \
+      -maxdepth 1 -type f -name '*.webp' | wc -l
+  )" -eq 8 ]
+}
+
+shop_renders_product_images() {
+  [ "$(
+    curl -fsS --max-time 15 http://localhost:8070/shop |
+      grep -o '/web/image/product.product/[^"?]*' |
+      sort -u |
+      wc -l
+  )" -eq 8 ]
+}
+
 section "Project files"
 check "AGENTS.md" test -f AGENTS.md
 check "feature list" test -f docs/FEATURE_LIST.json
 check "progress log" test -f docs/PROGRESS.md
 check "storefront manifest" test -f custom_addons/fashion_ecommerce/__manifest__.py
 check "owned hero image" test -f custom_addons/fashion_ecommerce/static/src/img/hero-fashion.webp
+check "eight local product images" eight_product_assets_exist
 check "legacy AI module inactive" test ! -d custom_addons/fashion_ai_sales
 
 section "Compose"
@@ -99,7 +116,10 @@ check "shop reachable" curl -fsS -o /dev/null --max-time 15 http://localhost:807
 check "product detail reachable" curl -fsS -o /dev/null --max-time 15 \
   http://localhost:8070/shop/ao-so-mi-linen-2
 check "new homepage copy present" url_contains http://localhost:8070/ "Trang phục đẹp"
+check "landing category photography present" url_contains \
+  http://localhost:8070/ "products/linen-shirt.webp"
 check "starter product present" url_contains http://localhost:8070/shop "Áo sơ mi Linen"
+check "shop renders eight product images" shop_renders_product_images
 check "VND price present" url_contains http://localhost:8070/shop "₫"
 check "frontend CSS and hero valid" frontend_css_is_valid
 check "chatbot absent" bash -c \

@@ -9,6 +9,8 @@ class TestStorefront(HttpCase):
         homepage = self.url_open("/")
         self.assertEqual(homepage.status_code, 200)
         self.assertIn("Trang phục đẹp", homepage.text)
+        self.assertIn("products/linen-shirt.webp", homepage.text)
+        self.assertIn("products/canvas-tote.webp", homepage.text)
 
         shop = self.url_open("/shop")
         self.assertEqual(shop.status_code, 200)
@@ -29,6 +31,7 @@ class TestStorefront(HttpCase):
         ])
         self.assertEqual(len(products), 8)
         self.assertTrue(all(products.mapped("is_published")))
+        self.assertTrue(all(products.mapped("image_1920")))
 
     def test_vietnamese_store_locale(self) -> None:
         company = self.env.ref("base.main_company")

@@ -33,6 +33,27 @@
       ]
     },
     {
+      "id": "E002A",
+      "title": "Starter catalog and landing photography",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "All eight starter product templates have non-empty native Odoo product images",
+        "The landing-page category grid displays responsive local photography",
+        "Every downloaded image has a recorded source page, photographer, and reusable license",
+        "Existing administrator-supplied product images are not overwritten by the upgrade migration",
+        "All product image endpoints return HTTP 200 and automated storefront checks pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; post-migrate 19.0.1.1.0 executed",
+        "Odoo shell: MODULE_VERSION=19.0.1.1.0, PRODUCTS=8 WITH_IMAGES=8",
+        "curl: 8 local WebP assets and 8 native product image_1024 URLs returned HTTP 200; landing HTML exposed 4 category images",
+        "docs/ASSET_NOTES.md records Pexels license, source page, photographer, local file, and placeholder warning for every image",
+        "Odoo tests: 0 failed, 0 errors across 3 test methods",
+        "./scripts/agent_check.sh: 24 passed, 0 failed; Odoo and PostgreSQL healthy"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Commercial catalog and product photography",
       "status": "pending",

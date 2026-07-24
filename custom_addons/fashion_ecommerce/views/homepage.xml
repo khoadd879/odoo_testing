@@ -66,6 +66,14 @@
                         <div class="row g-4">
                             <div class="col-12 col-md-6 col-lg-3">
                                 <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_tops'))" class="fe-category fe-category--sand">
+                                    <img
+                                        class="fe-category__image"
+                                        src="/fashion_ecommerce/static/src/img/products/linen-shirt.webp"
+                                        alt="Áo sơ mi linen màu trung tính"
+                                        width="1200"
+                                        height="1500"
+                                        loading="lazy"
+                                    />
                                     <span>01</span>
                                     <strong>Áo</strong>
                                     <small>Sơ mi, áo thun, blazer</small>
@@ -73,6 +81,14 @@
                             </div>
                             <div class="col-12 col-md-6 col-lg-3">
                                 <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_bottoms'))" class="fe-category fe-category--ink">
+                                    <img
+                                        class="fe-category__image"
+                                        src="/fashion_ecommerce/static/src/img/products/wide-leg-trousers.webp"
+                                        alt="Quần ống suông trong trang phục hằng ngày"
+                                        width="1200"
+                                        height="1500"
+                                        loading="lazy"
+                                    />
                                     <span>02</span>
                                     <strong>Quần</strong>
                                     <small>Phom suông và kaki hằng ngày</small>
@@ -80,6 +96,14 @@
                             </div>
                             <div class="col-12 col-md-6 col-lg-3">
                                 <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_dresses'))" class="fe-category fe-category--clay">
+                                    <img
+                                        class="fe-category__image"
+                                        src="/fashion_ecommerce/static/src/img/products/minimal-midi-dress.webp"
+                                        alt="Đầm midi tối giản trong ánh sáng tự nhiên"
+                                        width="1200"
+                                        height="1500"
+                                        loading="lazy"
+                                    />
                                     <span>03</span>
                                     <strong>Váy &amp; Đầm</strong>
                                     <small>Tối giản, mềm mại, linh hoạt</small>
@@ -87,6 +111,14 @@
                             </div>
                             <div class="col-12 col-md-6 col-lg-3">
                                 <a t-att-href="'/shop/category/%s' % slug(request.env.ref('fashion_ecommerce.public_category_accessories'))" class="fe-category fe-category--stone">
+                                    <img
+                                        class="fe-category__image"
+                                        src="/fashion_ecommerce/static/src/img/products/canvas-tote.webp"
+                                        alt="Túi tote canvas cho trang phục thường ngày"
+                                        width="1200"
+                                        height="1500"
+                                        loading="lazy"
+                                    />
                                     <span>04</span>
                                     <strong>Phụ kiện</strong>
                                     <small>Điểm hoàn thiện cho trang phục</small>

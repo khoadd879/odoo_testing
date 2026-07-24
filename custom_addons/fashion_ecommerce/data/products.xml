@@ -3,6 +3,7 @@
     <data noupdate="1">
         <record id="product_linen_shirt" model="product.template">
             <field name="name">Áo sơ mi Linen</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/linen-shirt.webp"/>
             <field name="list_price">890000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -20,6 +21,7 @@
 
         <record id="product_essential_tee" model="product.template">
             <field name="name">Áo thun Essential</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/essential-tee.webp"/>
             <field name="list_price">390000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -37,6 +39,7 @@
 
         <record id="product_relaxed_blazer" model="product.template">
             <field name="name">Blazer Relaxed</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/relaxed-blazer.webp"/>
             <field name="list_price">1890000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -54,6 +57,7 @@
 
         <record id="product_wide_leg_trousers" model="product.template">
             <field name="name">Quần tây Ống suông</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/wide-leg-trousers.webp"/>
             <field name="list_price">990000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -71,6 +75,7 @@
 
         <record id="product_everyday_chinos" model="product.template">
             <field name="name">Quần Kaki Everyday</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/everyday-chinos.webp"/>
             <field name="list_price">790000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -88,6 +93,7 @@
 
         <record id="product_minimal_midi_dress" model="product.template">
             <field name="name">Đầm Midi Tối giản</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/minimal-midi-dress.webp"/>
             <field name="list_price">1490000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -105,6 +111,7 @@
 
         <record id="product_softline_skirt" model="product.template">
             <field name="name">Chân váy Softline</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/softline-skirt.webp"/>
             <field name="list_price">1090000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
@@ -122,6 +129,7 @@
 
         <record id="product_canvas_tote" model="product.template">
             <field name="name">Túi Tote Canvas</field>
+            <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/canvas-tote.webp"/>
             <field name="list_price">490000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>

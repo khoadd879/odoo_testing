@@ -40,6 +40,23 @@ Use Odoo shell or PostgreSQL to verify:
 - only Size and Color generate variants.
 - the default company country is Vietnam and its currency is VND.
 
+## E002A image checks
+
+After upgrading `fashion_ecommerce`, use Odoo shell to confirm that all
+eight project-owned templates have a non-empty `image_1920`. Then check
+the public pages and native resized image endpoints:
+
+```bash
+curl -fsS http://localhost:8070/ | grep -F "products/linen-shirt.webp"
+curl -fsS http://localhost:8070/shop | \
+  grep -o '/web/image/product.product/[^"?]*' | sort -u
+find custom_addons/fashion_ecommerce/static/src/img/products \
+  -maxdepth 1 -type f -name '*.webp'
+```
+
+The expected result is four local category images on the homepage,
+eight native product image URLs in the shop, and eight local WebP files.
+
 ## Completion gate
 
 Do not mark E001 done unless:

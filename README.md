@@ -5,6 +5,11 @@ Clean Odoo 19 storefront built on native `website_sale` and
 branding, homepage content, styling, product categories, attributes,
 Vietnam/VND defaults, and a reproducible starter catalog.
 
+The starter catalog includes locally optimized Pexels photography.
+Source, photographer, license, and production-use notes are recorded in
+`docs/ASSET_NOTES.md`; replace these placeholders with owned product
+photography before commercial launch.
+
 ## Quick start
 
 ```bash
