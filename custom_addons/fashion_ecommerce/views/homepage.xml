@@ -15,7 +15,10 @@
                     <div class="container">
                         <div class="tm-hero__content">
                             <span class="tm-eyebrow">TISOHA CƠ KHÍ · EST. 2026</span>
-                            <h1>Thiết bị chuẩn.<br/>Công việc chắc.</h1>
+                            <h1>
+                                <span class="tm-hero__headline-line">Thiết bị chuẩn.</span>
+                                <span class="tm-hero__headline-line">Công việc chắc.</span>
+                            </h1>
                             <p>
                                 Dụng cụ, máy móc và vật tư cho xưởng cơ khí,
                                 đội bảo trì và công trình chuyên nghiệp.

@@ -1,6 +1,6 @@
 {
     "name": "Tisoha Mechanical Store",
-    "version": "19.0.2.1.1",
+    "version": "19.0.2.1.2",
     "category": "Website/eCommerce",
     "summary": "Mechanical tools storefront with reproducible inventory",
     "description": """

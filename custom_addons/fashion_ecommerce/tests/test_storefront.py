@@ -24,6 +24,7 @@ class TestStorefront(HttpCase):
         homepage = self.url_open("/")
         self.assertEqual(homepage.status_code, 200)
         self.assertIn("Thiết bị chuẩn", homepage.text)
+        self.assertIn("tm-hero__headline-line", homepage.text)
         self.assertIn("TISOHA CƠ KHÍ", homepage.text)
         self.assertIn("Tisoha", homepage.text)
         self.assertIn("categories/hand-tools.webp", homepage.text)

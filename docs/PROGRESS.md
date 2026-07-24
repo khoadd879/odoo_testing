@@ -4,6 +4,44 @@ Most recent entry first.
 
 ---
 
+## E008 — Readable Vietnamese hero typography — done
+
+### Scope
+
+Improve the mechanical hero headline so its Vietnamese diacritics and
+line breaks remain readable across desktop and mobile layouts.
+
+### Delivered
+
+- The headline is split into two semantic line spans, giving desktop
+  layouts a stable two-line composition without accidental third-line
+  wrapping.
+- Heading line-height increased from `0.96` to `1.10`, negative letter
+  spacing was reduced, word spacing was added, and the maximum desktop
+  size was lowered from `7rem` to `6.2rem`.
+- The mobile font scale and line-height now allow safe wrapping at
+  narrow widths without overlapping Vietnamese accents.
+- Module version advanced to `19.0.2.1.2`, and the public-page test now
+  verifies that the controlled headline structure is rendered.
+
+### Verification evidence — 2026-07-24
+
+- `./scripts/update-module.sh fashion_ecommerce`: exit `0`; module
+  upgraded to `19.0.2.1.2` and the homepage view loaded successfully.
+- Public homepage returned `200` and contains two
+  `tm-hero__headline-line` elements.
+- Headless Chrome visual review passed at desktop `1680 × 1000` and
+  mobile `390 × 844`; accents no longer overlap and no horizontal
+  overflow is present.
+- Odoo tests: nine test methods, `0 failed`, `0 errors`; test statistics
+  report 11 tests.
+
+### Blockers
+
+None.
+
+---
+
 ## E007 — Vehicle-based mechanical storefront theme — done
 
 ### Scope

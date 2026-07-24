@@ -5,6 +5,24 @@
   "host_odoo_url": "http://localhost:8070",
   "features": [
     {
+      "id": "E008",
+      "title": "Readable Vietnamese hero typography",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "The desktop hero headline renders as two balanced lines without accidental wrapping",
+        "Vietnamese diacritics and consecutive heading lines do not overlap",
+        "The mobile hero wraps safely without horizontal overflow",
+        "Module upgrade, public endpoint check, responsive visual review, and automated tests pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; homepage view loaded and module upgraded to 19.0.2.1.2",
+        "Public homepage returned 200 and rendered exactly two tm-hero__headline-line elements",
+        "Headless Chrome visual review passed at 1680x1000 desktop and 390x844 mobile",
+        "Odoo tests: 0 failed, 0 errors across 9 test methods and 11 reported tests"
+      ]
+    },
+    {
       "id": "E007",
       "title": "Vehicle-based mechanical storefront theme",
       "status": "done",
