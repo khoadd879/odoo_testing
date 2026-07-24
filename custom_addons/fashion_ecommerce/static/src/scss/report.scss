@@ -1,0 +1,274 @@
+$tisoha-ink: #292421;
+$tisoha-muted: #746b65;
+$tisoha-accent: #c98162;
+$tisoha-accent-soft: #f5e7de;
+$tisoha-paper: #fbf8f5;
+$tisoha-line: #dfd6cf;
+
+.tisoha-report-header {
+    color: $tisoha-ink;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    .tisoha-report-header__row {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        min-height: 52px;
+    }
+
+    .tisoha-report-header__brand {
+        align-items: center;
+        display: flex;
+        max-width: 58%;
+    }
+
+    .tisoha-report-header__logo {
+        height: auto;
+        max-height: 42px;
+        max-width: 155px;
+        object-fit: contain;
+    }
+
+    .tisoha-report-header__tagline {
+        border-left: 1px solid $tisoha-line;
+        color: $tisoha-muted;
+        font-size: 9px;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+        margin-left: 16px;
+        padding-left: 16px;
+        text-transform: uppercase;
+    }
+
+    .tisoha-report-header__contact {
+        color: $tisoha-muted;
+        display: flex;
+        flex-direction: column;
+        font-size: 9px;
+        line-height: 1.45;
+        text-align: right;
+
+        strong {
+            color: $tisoha-ink;
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        span {
+            display: block;
+        }
+    }
+
+    .tisoha-report-header__rule {
+        background: $tisoha-ink;
+        height: 3px;
+        margin-top: 8px;
+        position: relative;
+
+        span {
+            background: $tisoha-accent;
+            display: block;
+            height: 3px;
+            width: 78px;
+        }
+    }
+}
+
+.tisoha-report-article {
+    color: $tisoha-ink;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    > h2.tisoha-document-title {
+        color: $tisoha-ink;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        line-height: 1.15;
+        margin: 16px 0 18px;
+    }
+
+    > h2.tisoha-document-title:empty {
+        display: none;
+    }
+
+    .o_address_format,
+    .address {
+        color: $tisoha-muted;
+        font-size: 10px;
+        line-height: 1.55;
+    }
+}
+
+.tisoha-report {
+    color: $tisoha-ink;
+    font-size: 10px;
+
+    .tisoha-document-kicker {
+        align-items: center;
+        background: $tisoha-paper;
+        border-left: 4px solid $tisoha-accent;
+        display: block;
+        margin: 2px 0 18px;
+        overflow: hidden;
+        padding: 8px 12px;
+
+        span {
+            color: $tisoha-ink;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        small {
+            color: $tisoha-muted;
+            float: right;
+            font-size: 8px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+    }
+
+    > h2 {
+        color: $tisoha-ink;
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 16px !important;
+    }
+
+    #informations {
+        margin-left: -4px;
+        margin-right: -4px;
+
+        > div {
+            background: $tisoha-paper;
+            border-bottom: 1px solid $tisoha-line;
+            margin: 0 4px 8px;
+            min-height: 50px;
+            padding: 9px 10px;
+
+            strong {
+                color: $tisoha-accent;
+                display: block;
+                font-size: 8px;
+                letter-spacing: 0.8px;
+                margin-bottom: 4px;
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    table.o_main_table,
+    table[name="stock_move_table"],
+    table[name="stock_move_line_table"],
+    table[name="stock_backorder_table"] {
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 10px;
+
+        thead th {
+            background-color: $tisoha-ink !important;
+            border: 0 !important;
+            color: #fff !important;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            padding: 9px 8px !important;
+            text-transform: uppercase;
+        }
+
+        tbody td {
+            border-bottom: 1px solid $tisoha-line !important;
+            padding: 10px 8px !important;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even):not(.o_line_section):not(.o_line_note) td {
+            background: $tisoha-paper;
+        }
+
+        tr.o_line_section td {
+            background: $tisoha-accent-soft !important;
+            color: $tisoha-ink;
+        }
+    }
+
+    .tisoha-product-thumb {
+        background: $tisoha-paper;
+        border: 1px solid $tisoha-line;
+        border-radius: 3px;
+        float: left;
+        height: 44px;
+        margin: -3px 10px 0 0;
+        object-fit: cover;
+        width: 34px;
+    }
+
+    .o_total_table {
+        border-top: 2px solid $tisoha-ink;
+        margin-top: 8px;
+
+        td {
+            padding: 6px 4px !important;
+        }
+
+        tr.o_total td,
+        tr:last-child td {
+            color: $tisoha-ink;
+            font-size: 12px;
+        }
+    }
+
+    #payment_term,
+    [name="note"],
+    [name="comment"] {
+        color: $tisoha-muted;
+        line-height: 1.55;
+    }
+
+    [name="signature"] {
+        background: $tisoha-paper;
+        border-top: 2px solid $tisoha-accent;
+        padding: 14px;
+    }
+}
+
+.tisoha-delivery-report {
+    .tisoha-document-kicker {
+        margin-top: 8px;
+    }
+
+    > h2 {
+        letter-spacing: -0.3px;
+    }
+}
+
+.tisoha-report-footer {
+    color: $tisoha-muted;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8px;
+
+    .tisoha-report-footer__rule {
+        border-top: 1px solid $tisoha-line;
+        margin-bottom: 7px;
+    }
+
+    .tisoha-report-footer__row {
+        border-collapse: collapse;
+        width: 100%;
+
+        td {
+            padding: 0;
+        }
+    }
+
+    .tisoha-report-footer__brand strong {
+        color: $tisoha-ink;
+        letter-spacing: 1.2px;
+    }
+
+    .tisoha-report-footer__page {
+        text-align: right;
+    }
+}

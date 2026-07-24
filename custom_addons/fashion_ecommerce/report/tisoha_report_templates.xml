@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        Keep Odoo's report semantics and calculations intact. This primary
+        inherited layout only replaces the visual chrome used by Tisoha.
+    -->
+    <template
+        id="external_layout_tisoha"
+        inherit_id="web.external_layout_standard"
+        primary="True"
+    >
+        <xpath
+            expr="//div[@t-attf-class='header o_company_#{company.id}_layout']"
+            position="replace"
+        >
+            <div t-attf-class="header o_company_#{company.id}_layout tisoha-report-header">
+                <div class="tisoha-report-header__row">
+                    <div class="tisoha-report-header__brand">
+                        <img
+                            t-if="company.logo"
+                            class="tisoha-report-header__logo"
+                            t-att-src="image_data_uri(company.logo)"
+                            alt="Tisoha"
+                        />
+                        <div
+                            t-if="company.report_header"
+                            class="tisoha-report-header__tagline"
+                            t-field="company.report_header"
+                        />
+                    </div>
+                    <div class="tisoha-report-header__contact">
+                        <strong t-field="company.name"/>
+                        <span t-if="company.email" t-field="company.email"/>
+                        <span t-if="company.phone" t-field="company.phone"/>
+                        <span>
+                            <span t-if="company.city" t-field="company.city"/>
+                            <t t-if="company.city and company.country_id"> · </t>
+                            <span
+                                t-if="company.country_id"
+                                t-field="company.country_id.name"
+                            />
+                        </span>
+                    </div>
+                </div>
+                <div class="tisoha-report-header__rule">
+                    <span/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath
+            expr="//div[contains(@t-attf-class, 'article o_report_layout_standard')]"
+            position="attributes"
+        >
+            <attribute
+                name="t-attf-class"
+                add="tisoha-report-article"
+                separator=" "
+            />
+        </xpath>
+
+        <xpath
+            expr="//div[contains(@t-attf-class, 'article o_report_layout_standard')]/h2"
+            position="attributes"
+        >
+            <attribute name="class" add="tisoha-document-title" separator=" "/>
+        </xpath>
+
+        <xpath
+            expr="//div[starts-with(@t-attf-class, 'footer o_company_')]"
+            position="replace"
+        >
+            <div t-attf-class="footer o_company_#{company.id}_layout tisoha-report-footer">
+                <div class="tisoha-report-footer__rule"/>
+                <table class="tisoha-report-footer__row">
+                    <tbody>
+                        <tr>
+                            <td class="tisoha-report-footer__brand">
+                                <strong>TISOHA</strong>
+                                <span t-if="company.email">
+                                    · <span t-field="company.email"/>
+                                </span>
+                                <span t-if="company.phone">
+                                    · <span t-field="company.phone"/>
+                                </span>
+                            </td>
+                            <td class="tisoha-report-footer__page text-nowrap">
+                                <span
+                                    t-if="report_type == 'pdf' and display_name_in_footer"
+                                    t-out="o.name"
+                                />
+                                <span t-if="report_type == 'pdf' and display_name_in_footer"> · </span>
+                                <span t-if="report_type == 'pdf'">
+                                    Trang <span class="page"/> / <span class="topage"/>
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="report_saleorder_document_tisoha"
+        inherit_id="sale.report_saleorder_document"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' page ')]"
+            position="attributes"
+        >
+            <attribute
+                name="class"
+                add="tisoha-report tisoha-sale-report"
+                separator=" "
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' page ')]/div[@id='informations']"
+            position="before"
+        >
+            <div class="tisoha-document-kicker">
+                <span>BÁO GIÁ / SALES ORDER</span>
+                <small>Tisoha fashion essentials</small>
+            </div>
+        </xpath>
+        <xpath
+            expr="//td[@name='td_product_name']/span[@t-field='line.name']"
+            position="before"
+        >
+            <img
+                t-if="line.product_id.image_128"
+                class="tisoha-product-thumb"
+                t-att-src="image_data_uri(line.product_id.image_128)"
+                t-att-alt="line.product_id.display_name"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="report_invoice_document_tisoha"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' page ')]"
+            position="attributes"
+        >
+            <attribute
+                name="class"
+                add="tisoha-report tisoha-invoice-report"
+                separator=" "
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' page ')]/div[@id='informations']"
+            position="before"
+        >
+            <div class="tisoha-document-kicker">
+                <span>HÓA ĐƠN / INVOICE</span>
+                <small>Tisoha fashion essentials</small>
+            </div>
+        </xpath>
+        <xpath
+            expr="//td[@name='account_invoice_line_name']/span[@t-field='line.name']"
+            position="before"
+        >
+            <img
+                t-if="line.product_id.image_128"
+                class="tisoha-product-thumb"
+                t-att-src="image_data_uri(line.product_id.image_128)"
+                t-att-alt="line.product_id.display_name"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="report_delivery_document_tisoha"
+        inherit_id="stock.report_delivery_document"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' page ')]"
+            position="attributes"
+        >
+            <attribute
+                name="class"
+                add="tisoha-report tisoha-delivery-report"
+                separator=" "
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' page ')]/h2"
+            position="before"
+        >
+            <div class="tisoha-document-kicker">
+                <span>PHIẾU GIAO HÀNG / DELIVERY</span>
+                <small>Checked, packed and ready</small>
+            </div>
+        </xpath>
+        <xpath
+            expr="//table[@name='stock_move_table']/tbody/tr/td[1]/span[@t-field='move.product_id']"
+            position="before"
+        >
+            <img
+                t-if="move.product_id.image_128"
+                class="tisoha-product-thumb"
+                t-att-src="image_data_uri(move.product_id.image_128)"
+                t-att-alt="move.product_id.display_name"
+            />
+        </xpath>
+        <xpath
+            expr="//table[@name='stock_backorder_table']/tbody/tr/td[1]/span[@t-field='bo_line.product_id']"
+            position="before"
+        >
+            <img
+                t-if="bo_line.product_id.image_128"
+                class="tisoha-product-thumb"
+                t-att-src="image_data_uri(bo_line.product_id.image_128)"
+                t-att-alt="bo_line.product_id.display_name"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="stock_report_delivery_has_serial_move_line_tisoha"
+        inherit_id="stock.stock_report_delivery_has_serial_move_line"
+    >
+        <xpath expr="//td[1]/span[@t-field='move_line.product_id']" position="before">
+            <img
+                t-if="move_line.product_id.image_128"
+                class="tisoha-product-thumb"
+                t-att-src="image_data_uri(move_line.product_id.image_128)"
+                t-att-alt="move_line.product_id.display_name"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="stock_report_delivery_aggregated_move_lines_tisoha"
+        inherit_id="stock.stock_report_delivery_aggregated_move_lines"
+    >
+        <xpath expr="//tr/td[1]/span[1]" position="before">
+            <img
+                t-if="aggregated_lines[line]['product'].image_128"
+                class="tisoha-product-thumb"
+                t-att-src="image_data_uri(aggregated_lines[line]['product'].image_128)"
+                t-att-alt="aggregated_lines[line]['product'].display_name"
+            />
+        </xpath>
+    </template>
+</odoo>

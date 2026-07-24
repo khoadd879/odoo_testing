@@ -1,5 +1,7 @@
+import base64
 from typing import Any
 
+from odoo import Command
 from odoo.tests import HttpCase, tagged
 
 
@@ -37,6 +39,10 @@ class TestStorefront(HttpCase):
         self.assertEqual(len(products), 8)
         self.assertTrue(all(products.mapped("is_published")))
         self.assertTrue(all(products.mapped("image_1920")))
+        self.assertTrue(all(
+            base64.b64decode(image).startswith(b"\xff\xd8\xff")
+            for image in products.mapped("image_1920")
+        ))
 
     def test_tisoha_brand_identity(self) -> None:
         company = self.env.ref("base.main_company")
@@ -51,6 +57,68 @@ class TestStorefront(HttpCase):
         self.assertEqual(website.name, "Tisoha")
         self.assertTrue(website.logo)
         self.assertTrue(website.favicon)
+
+    def test_polished_sales_reports_render(self) -> None:
+        company = self.env.ref("base.main_company")
+        expected_layout = self.env.ref(
+            "fashion_ecommerce.external_layout_tisoha"
+        )
+        self.assertEqual(company.external_report_layout_id, expected_layout)
+        self.assertEqual(company.primary_color, "#292421")
+        self.assertEqual(company.secondary_color, "#C98162")
+
+        customer = self.env["res.partner"].create({
+            "name": "Khách hàng mẫu Tisoha",
+            "email": "customer@example.com",
+            "phone": "0900000000",
+            "city": "HCM",
+            "country_id": self.env.ref("base.vn").id,
+        })
+        product = self.env.ref(
+            "fashion_ecommerce.product_linen_shirt"
+        ).product_variant_ids[0]
+        order = self.env["sale.order"].create({
+            "partner_id": customer.id,
+            "order_line": [
+                Command.create({
+                    "product_id": product.id,
+                    "product_uom_qty": 1.0,
+                }),
+            ],
+        })
+        order.action_confirm()
+        invoice = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": customer.id,
+            "invoice_line_ids": [
+                Command.create({
+                    "product_id": product.id,
+                    "quantity": 1.0,
+                    "price_unit": product.lst_price,
+                }),
+            ],
+        })
+
+        reports = (
+            ("sale.action_report_saleorder", order.ids, b"tisoha-sale-report"),
+            (
+                "account.account_invoices",
+                invoice.ids,
+                b"tisoha-invoice-report",
+            ),
+            (
+                "stock.action_report_delivery",
+                order.picking_ids.ids,
+                b"tisoha-delivery-report",
+            ),
+        )
+        for report_ref, record_ids, expected_class in reports:
+            html, _report_type = self.env[
+                "ir.actions.report"
+            ]._render_qweb_html(report_ref, record_ids)
+            self.assertIn(b"tisoha-report-header", html)
+            self.assertIn(expected_class, html)
+            self.assertIn(b"tisoha-product-thumb", html)
 
     def test_seed_inventory_blocks_overselling(self) -> None:
         products = self._seed_products()

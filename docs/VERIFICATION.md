@@ -74,6 +74,29 @@ calls Odoo's native website-sale quantity validator. It verifies both
 quantity capping (11 requested, 10 allowed) and rejection at zero stock
 (1 requested, 0 allowed).
 
+## E002C sales PDF checks
+
+After upgrading to `19.0.1.3.2`, confirm that:
+
+- `base.main_company.external_report_layout_id.key` is
+  `fashion_ecommerce.external_layout_tisoha`;
+- `report.url` is `http://127.0.0.1:8069`;
+- all eight starter `image_1920` values start with a JPEG signature;
+- the four principal Tisoha report views are active.
+
+Render actual PDFs with these native report actions:
+
+- `sale.action_report_saleorder`;
+- `account.account_invoices`;
+- `stock.action_report_delivery`.
+
+Use `pdfinfo` to confirm A4 output and `pdftotext` to check the labels
+`BÁO GIÁ / SALES ORDER`, `HÓA ĐƠN / INVOICE`, and
+`PHIẾU GIAO HÀNG / DELIVERY`. Rasterize the first page for a visual
+check of the logo, product thumbnails, totals, contact block, and page
+footer. Create preview records in a temporary transaction and roll it
+back after rendering.
+
 ## Completion gate
 
 Do not mark E001 done unless:

@@ -4,6 +4,61 @@ Most recent entry first.
 
 ---
 
+## E002C — Polished Tisoha sales PDFs — done
+
+### Scope
+
+Replace the generic document appearance with a cohesive Tisoha PDF
+system for quotations/sales orders, customer invoices, and delivery
+slips while retaining Odoo's native calculations and document logic.
+
+### Delivered
+
+- A project-owned report layout inherits Odoo 19's standard external
+  layout and adds a compact Tisoha logo header, charcoal/terracotta
+  palette, bilingual document labels, contact details, and page footer.
+- Sale-order, invoice, and delivery QWeb templates are inherited rather
+  than copied, preserving native taxes, totals, sections, lots,
+  packages, backorders, signatures, and payment information.
+- Product rows include fashion thumbnails, clearer table headings,
+  alternating rows, structured information cards, and emphasized
+  totals.
+- The Docker-safe internal report URL prevents missing PDF assets.
+- Eight module-owned product images have PDF-compatible JPEG
+  derivatives. The migration replaces an image only when it still
+  exactly matches the original module WebP, preserving administrator
+  uploads.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo ran
+  `fashion_ecommerce: Running upgrade [19.0.1.3.2>] post-migrate` and
+  converted `8` owned images while preserving `0` administrator images.
+- Odoo shell: module `installed` at `19.0.1.3.2`; active layout key is
+  `fashion_ecommerce.external_layout_tisoha`; all four principal custom
+  report views are active; colors are `#292421` and `#C98162`.
+- Odoo shell: report URL is `http://127.0.0.1:8069`; all `8/8` starter
+  product images have JPEG signatures.
+- Actual wkhtmltopdf render: sale order `59,924` bytes, invoice `55,944`
+  bytes, and delivery slip `57,003` bytes. Each is a one-page A4 PDF
+  and contains its bilingual Tisoha document label.
+- Visual review of rasterized first pages confirmed logo, colors,
+  product thumbnails, totals, contact block, and pagination.
+- Odoo tests: six test methods, `0 failed`, `0 errors`; the report test
+  renders all three inherited QWeb documents and checks their branded
+  classes and product thumbnails.
+- `./scripts/agent_check.sh`: `29 passed`, `0 failed`; Odoo and
+  PostgreSQL are healthy and recent Odoo service logs contain no
+  traceback, critical entry, or module error.
+
+### Blockers
+
+None. Preview records were created inside a temporary transaction and
+rolled back, so no sample customer, order, invoice, delivery, or stock
+reservation remains in the database.
+
+---
+
 ## E002B — Tisoha identity and stock guard — done
 
 ### Scope

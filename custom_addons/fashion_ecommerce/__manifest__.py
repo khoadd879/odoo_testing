@@ -1,6 +1,6 @@
 {
     "name": "Tisoha eCommerce",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.2",
     "category": "Website/eCommerce",
     "summary": "Tisoha fashion storefront with reproducible inventory",
     "description": """
@@ -14,6 +14,9 @@ product attributes, and a small reproducible catalog.
     "author": "Tisoha",
     "license": "LGPL-3",
     "depends": [
+        "account",
+        "sale",
+        "stock",
         "website_sale",
         "website_sale_stock",
     ],
@@ -22,11 +25,15 @@ product attributes, and a small reproducible catalog.
         "data/product_attributes.xml",
         "data/product_categories.xml",
         "data/products.xml",
+        "report/tisoha_report_templates.xml",
         "views/homepage.xml",
     ],
     "assets": {
         "web.assets_frontend": [
             "fashion_ecommerce/static/src/scss/storefront.scss",
+        ],
+        "web.report_assets_common": [
+            "fashion_ecommerce/static/src/scss/report.scss",
         ],
     },
     "post_init_hook": "post_init_hook",

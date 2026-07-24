@@ -71,6 +71,12 @@ resized to 1200 × 1500, stripped of metadata, and encoded as WebP at
 quality 82. The same local assets are reused on the landing-page
 category cards so the storefront has no runtime dependency on Pexels.
 
+Each WebP also has a same-name `.jpg` derivative at 1200 × 1500,
+quality 88. Odoo uses the JPEG derivatives for native product image
+fields because the wkhtmltopdf build does not render WebP reliably.
+The JPEG files are format conversions of the listed sources and carry
+the same provenance and placeholder warning.
+
 These are visual placeholders, not evidence of the exact item offered
 for sale and not an endorsement by any pictured person. Replace them
 with approved, owned photography before the commercial catalog is

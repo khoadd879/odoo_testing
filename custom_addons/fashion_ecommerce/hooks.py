@@ -10,6 +10,11 @@ BRAND_NAME = "Tisoha"
 BRAND_EMAIL = "tisoha@gmail.com"
 BRAND_PHONE = "1234567890"
 BRAND_CITY = "HCM"
+BRAND_PRIMARY_COLOR = "#292421"
+BRAND_SECONDARY_COLOR = "#C98162"
+BRAND_REPORT_HEADER = "Modern essentials, made for every day."
+BRAND_REPORT_FOOTER = "Tisoha · HCM · tisoha@gmail.com · 1234567890"
+REPORT_INTERNAL_URL = "http://127.0.0.1:8069"
 INITIAL_VARIANT_STOCK = 10.0
 PRODUCT_XMLIDS = (
     "fashion_ecommerce.product_linen_shirt",
@@ -52,12 +57,23 @@ def configure_brand(env: Environment) -> None:
         "country_id": vietnam.id,
         "currency_id": vnd.id,
         "logo": logo,
+        "external_report_layout_id": env.ref(
+            "fashion_ecommerce.external_layout_tisoha"
+        ).id,
+        "primary_color": BRAND_PRIMARY_COLOR,
+        "secondary_color": BRAND_SECONDARY_COLOR,
+        "report_header": BRAND_REPORT_HEADER,
+        "report_footer": BRAND_REPORT_FOOTER,
     })
     website.write({
         "name": BRAND_NAME,
         "logo": logo,
         "favicon": favicon,
     })
+    env["ir.config_parameter"].sudo().set_param(
+        "report.url",
+        REPORT_INTERNAL_URL,
+    )
 
     warehouse = env["stock.warehouse"].search([
         ("company_id", "=", company.id),

@@ -78,6 +78,29 @@
       ]
     },
     {
+      "id": "E002C",
+      "title": "Polished Tisoha sales PDF documents",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "Quotation and sales-order PDFs use a polished Tisoha layout without replacing native Odoo calculations",
+        "Customer invoice PDFs use the same header, typography, product table, totals, and footer system",
+        "Delivery-slip PDFs use the same brand system and preserve native lot, package, backorder, and signature behavior",
+        "Product thumbnails render in wkhtmltopdf and administrator-uploaded product images are not overwritten",
+        "Actual A4 PDFs render for sale order, invoice, and delivery slip with no missing asset network error",
+        "Module upgrade, automated report tests, service health, log review, and project self-check pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; upgrade 19.0.1.3.2 activated Tisoha reports and safely converted 8 unchanged module WebP images to JPEG",
+        "Odoo shell: layout fashion_ecommerce.external_layout_tisoha active; four principal custom report views active; report colors #292421/#C98162; report.url=http://127.0.0.1:8069",
+        "Odoo shell: 8/8 starter product image binaries have JPEG signatures",
+        "wkhtmltopdf: sale order 59924 bytes, invoice 55944 bytes, and delivery 57003 bytes; all are one-page A4 and contain their bilingual Tisoha labels",
+        "Visual review confirmed logo, typography, information cards, product photos, styled tables, totals, contact details, and pagination",
+        "Odoo tests: 0 failed, 0 errors across 6 test methods, including QWeb render coverage for all three documents",
+        "./scripts/agent_check.sh: 29 passed, 0 failed; Odoo and PostgreSQL healthy; recent service logs clean"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Commercial catalog and product photography",
       "status": "pending",
