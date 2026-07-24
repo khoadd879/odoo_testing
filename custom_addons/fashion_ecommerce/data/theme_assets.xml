@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="primary_variables_scss" model="ir.asset">
+        <field name="name">Tisoha Vehicle theme variables</field>
+        <field name="key">fashion_ecommerce.primary_variables_scss</field>
+        <field name="bundle">web._assets_primary_variables</field>
+        <field name="path">fashion_ecommerce/static/src/scss/primary_variables.scss</field>
+        <field name="sequence">90</field>
+    </record>
+</odoo>

@@ -94,6 +94,22 @@ class TestStorefront(HttpCase):
         self.assertEqual(base64.b64decode(company.logo), expected_logo)
         self.assertEqual(base64.b64decode(website.logo), expected_logo)
 
+    def test_vehicle_theme_is_active(self) -> None:
+        website = self.env.ref("website.default_website")
+        vehicle_theme = self.env.ref("base.module_theme_vehicle")
+        theme_common = self.env.ref("base.module_theme_common")
+        theme_asset = self.env.ref(
+            "fashion_ecommerce.primary_variables_scss"
+        )
+
+        self.assertEqual(vehicle_theme.state, "installed")
+        self.assertEqual(theme_common.state, "installed")
+        self.assertEqual(website.theme_id, vehicle_theme)
+        self.assertEqual(
+            theme_asset.path,
+            "fashion_ecommerce/static/src/scss/primary_variables.scss",
+        )
+
     def test_polished_sales_reports_render(self) -> None:
         company = self.env.ref("base.main_company")
         expected_layout = self.env.ref(

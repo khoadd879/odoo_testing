@@ -5,6 +5,28 @@
   "host_odoo_url": "http://localhost:8070",
   "features": [
     {
+      "id": "E007",
+      "title": "Vehicle-based mechanical storefront theme",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "Odoo 19's official Vehicle theme is installed and active on the Tisoha website",
+        "The Vehicle theme is adapted to Tisoha's industrial palette, typography, header, hero, catalog, and footer",
+        "The actual Tisoha logo, wordmark, website name, and phone remain visible after theme activation",
+        "The existing 24-product mechanical catalog, inventory, checkout, and reports remain intact",
+        "The theme is reproducible through dependencies and upgrade migrations on existing and fresh databases",
+        "Module upgrade, automated tests, public endpoints, responsive visual review, and project self-check pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; theme_common and theme_vehicle installed, theme_default unloaded, Vehicle stream loaded, and module upgraded to 19.0.2.1.1",
+        "Odoo shell: website.theme_id=theme_vehicle; theme_vehicle/theme_common installed; 24 active TCK-* products remain",
+        "Public HTTP and CSS: homepage/shop returned 200; Oswald, #f3a712, mechanical hero, tel:1234567890, and Tisoha Cơ Khí are present",
+        "Headless Chrome visual review passed at 1440x1000 desktop, 390x844 mobile, and 1440x1000 shop",
+        "Odoo tests: 0 failed, 0 errors across 9 test methods",
+        "./scripts/agent_check.sh: 31 passed, 0 failed; services healthy and recent Odoo logs clean"
+      ]
+    },
+    {
       "id": "E006",
       "title": "Owner-supplied Tisoha logo",
       "status": "done",

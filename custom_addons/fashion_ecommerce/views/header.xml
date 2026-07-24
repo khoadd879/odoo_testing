@@ -12,4 +12,47 @@
             </span>
         </xpath>
     </template>
+
+    <template
+        id="header_contact_content"
+        name="Tisoha Header Contact Content"
+    >
+        <li t-attf-class="#{_item_class}">
+            <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
+                <a
+                    t-att-href="'tel:%s' % website.company_id.phone"
+                    class="nav-link o_nav-link_secondary p-2"
+                >
+                    <i class="fa fa-1x fa-fw fa-phone me-1"/>
+                    <span class="o_force_ltr" t-field="website.company_id.phone"/>
+                </a>
+            </div>
+        </li>
+    </template>
+
+    <template
+        id="header_default_contact_tisoha"
+        inherit_id="website.template_header_default"
+        name="Tisoha Default Header Contact"
+    >
+        <xpath
+            expr="//t[@t-call='website.placeholder_header_text_element']"
+            position="attributes"
+        >
+            <attribute name="t-call">fashion_ecommerce.header_contact_content</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="header_mobile_contact_tisoha"
+        inherit_id="website.template_header_mobile"
+        name="Tisoha Mobile Header Contact"
+    >
+        <xpath
+            expr="//t[@t-call='website.placeholder_header_text_element']"
+            position="attributes"
+        >
+            <attribute name="t-call">fashion_ecommerce.header_contact_content</attribute>
+        </xpath>
+    </template>
 </odoo>

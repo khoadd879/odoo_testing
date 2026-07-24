@@ -1,6 +1,6 @@
 {
     "name": "Tisoha Mechanical Store",
-    "version": "19.0.2.0.1",
+    "version": "19.0.2.1.1",
     "category": "Website/eCommerce",
     "summary": "Mechanical tools storefront with reproducible inventory",
     "description": """
@@ -18,10 +18,12 @@ industrial product photography, and a reproducible mechanical catalog.
         "purchase_stock",
         "sale",
         "stock",
+        "theme_vehicle",
         "website_sale",
         "website_sale_stock",
     ],
     "data": [
+        "data/theme_assets.xml",
         "data/website_data.xml",
         "data/product_categories.xml",
         "data/products.xml",

@@ -287,8 +287,30 @@ def configure_reordering_rules(env: Environment) -> int:
     return len(existing_orderpoints | created_orderpoints)
 
 
+def activate_vehicle_theme(env: Environment) -> bool:
+    """Use Odoo's Vehicle theme without replacing Tisoha-owned pages."""
+    website = env.ref("website.default_website")
+    vehicle_theme = env.ref("base.module_theme_vehicle")
+    if vehicle_theme.state != "installed":
+        raise ValueError("The official Vehicle theme is not installed.")
+    if website.theme_id == vehicle_theme:
+        website.name = WEBSITE_NAME
+        return False
+
+    vehicle_theme._theme_remove(website)
+    website.theme_id = vehicle_theme
+    for theme in vehicle_theme._theme_get_stream_themes():
+        theme.with_context(
+            website_id=website.id,
+            apply_new_theme=True,
+        )._theme_load(website)
+    website.name = WEBSITE_NAME
+    return True
+
+
 def post_init_hook(env: Environment) -> None:
     """Configure mechanical branding, inventory, and replenishment rules."""
     configure_brand(env)
     configure_inventory(env)
     configure_reordering_rules(env)
+    activate_vehicle_theme(env)

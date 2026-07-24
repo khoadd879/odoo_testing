@@ -86,6 +86,16 @@ frontend_css_is_valid() {
   return "${result}"
 }
 
+vehicle_theme_is_active() {
+  docker compose -p odoo_fashion exec -T odoo \
+    odoo shell -d fashion_store --no-http 2>/dev/null <<'PY' |
+website = env.ref("website.default_website")
+vehicle = env.ref("base.module_theme_vehicle")
+print(website.theme_id == vehicle and vehicle.state == "installed")
+PY
+    grep -qx "True"
+}
+
 mechanical_product_assets_exist() {
   [ "$(
     find custom_addons/fashion_ecommerce/static/src/img/mechanical/products \
@@ -149,6 +159,7 @@ check "starter mechanical product present" url_contains \
 check "shop renders product images" shop_renders_product_images
 check "VND price present" url_contains http://localhost:8070/shop "₫"
 check "frontend CSS and hero valid" frontend_css_is_valid
+check "Vehicle theme active" vehicle_theme_is_active
 check "chatbot absent" bash -c \
   "! curl -fsS --max-time 15 http://localhost:8070/ | grep -Fq 'fashion-ai-chatbot-root'"
 

@@ -7,7 +7,42 @@ $tm-amber: #f3a712;
 $tm-amber-dark: #c97c00;
 $tm-line: #d8dde0;
 
-header {
+header#top {
+    border-bottom: 4px solid $tm-amber;
+    background: $tm-ink;
+
+    .navbar {
+        color: #fff;
+        background: $tm-ink;
+    }
+
+    .nav-link,
+    .nav-link.active,
+    .o_nav-link_secondary {
+        color: rgba(255, 255, 255, .82);
+
+        &:hover,
+        &:focus {
+            color: $tm-amber;
+        }
+    }
+
+    .top_menu .nav-link.active {
+        color: #fff;
+        box-shadow: inset 0 -3px $tm-amber;
+    }
+
+    .btn-primary,
+    .btn_cta {
+        border-color: $tm-amber;
+        color: $tm-ink;
+        background: $tm-amber;
+    }
+
+    .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
     .navbar-brand.logo {
         display: inline-flex;
         gap: .72rem;
@@ -26,7 +61,7 @@ header {
         line-height: 1;
 
         strong {
-            color: $tm-ink;
+            color: #fff;
             font-size: .92rem;
             font-weight: 800;
             letter-spacing: .08em;
@@ -35,7 +70,7 @@ header {
 
         small {
             margin-top: .28rem;
-            color: $tm-steel-light;
+            color: $tm-amber;
             font-size: .52rem;
             font-weight: 700;
             letter-spacing: .14em;
@@ -59,7 +94,7 @@ header {
     h1,
     h2 {
         margin: 0;
-        font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+        font-family: "Oswald", "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
         font-weight: 800;
         letter-spacing: -.035em;
         line-height: .96;
@@ -77,15 +112,56 @@ header {
 }
 
 .tm-hero {
+    position: relative;
     display: flex;
     min-height: 82vh;
+    overflow: hidden;
     align-items: center;
     color: #fff;
     background:
         linear-gradient(90deg, rgba(8, 13, 18, .98) 0%, rgba(8, 13, 18, .91) 34%, rgba(8, 13, 18, .23) 64%, rgba(8, 13, 18, .08) 100%),
         url("/fashion_ecommerce/static/src/img/mechanical/hero-mechanical.webp") center center / cover no-repeat;
 
+    &::after {
+        position: absolute;
+        width: 34vw;
+        height: 145%;
+        border-left: 1px solid rgba(243, 167, 18, .52);
+        content: "";
+        right: 12%;
+        top: -22%;
+        pointer-events: none;
+        transform: skewX(-17deg);
+    }
+
+    &__index {
+        position: absolute;
+        z-index: 2;
+        display: flex;
+        right: 2rem;
+        bottom: 2rem;
+        align-items: flex-end;
+        color: rgba(255, 255, 255, .72);
+        gap: .8rem;
+        writing-mode: vertical-rl;
+
+        span {
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+        }
+
+        strong {
+            color: $tm-amber;
+            font-family: "Oswald", sans-serif;
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+    }
+
     &__content {
+        position: relative;
+        z-index: 3;
         max-width: 740px;
         padding: 7.5rem 0;
 
@@ -95,6 +171,23 @@ header {
             color: rgba(255, 255, 255, .74);
             font-size: clamp(1.05rem, 1.55vw, 1.25rem);
             line-height: 1.75;
+        }
+    }
+
+    &__spec {
+        display: flex;
+        margin-top: 3.4rem;
+        gap: 0;
+        flex-wrap: wrap;
+
+        span {
+            padding: .35rem 1.2rem;
+            border-left: 2px solid $tm-amber;
+            color: rgba(255, 255, 255, .65);
+            font-size: .68rem;
+            font-weight: 750;
+            letter-spacing: .12em;
+            text-transform: uppercase;
         }
     }
 }
@@ -262,7 +355,7 @@ header {
     strong {
         max-width: 85%;
         margin-top: auto;
-        font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+        font-family: "Oswald", "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
         font-size: 2rem;
         font-weight: 800;
         line-height: 1.05;
@@ -295,7 +388,7 @@ header {
     strong {
         margin-right: 1rem;
         color: $tm-amber;
-        font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+        font-family: "Oswald", "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
         font-size: 3.5rem;
         font-weight: 800;
         line-height: 1;
@@ -375,7 +468,26 @@ header {
     }
 }
 
+footer#bottom {
+    border-top: 4px solid $tm-amber;
+    color: rgba(255, 255, 255, .7);
+    background: $tm-ink;
+
+    a {
+        color: rgba(255, 255, 255, .82);
+
+        &:hover,
+        &:focus {
+            color: $tm-amber;
+        }
+    }
+}
+
 @media (max-width: 991.98px) {
+    header#top .o_header_mobile {
+        background: $tm-ink;
+    }
+
     .tm-hero {
         min-height: 760px;
         align-items: flex-end;
@@ -395,8 +507,21 @@ header {
 }
 
 @media (max-width: 767.98px) {
-    header .tm-header-wordmark small {
+    header#top .tm-header-wordmark small {
         display: none;
+    }
+
+    .tm-hero__index {
+        display: none;
+    }
+
+    .tm-hero__spec {
+        margin-top: 2.3rem;
+
+        span {
+            width: 100%;
+            margin-bottom: .5rem;
+        }
     }
 
     .tm-section-heading {
@@ -410,7 +535,7 @@ header {
 }
 
 @media (max-width: 575.98px) {
-    header .tm-header-wordmark {
+    header#top .tm-header-wordmark {
         padding-left: .48rem;
 
         strong {
@@ -419,7 +544,7 @@ header {
         }
     }
 
-    header .navbar-brand.logo {
+    header#top .navbar-brand.logo {
         margin-right: .25rem;
     }
 

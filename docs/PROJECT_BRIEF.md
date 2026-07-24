@@ -19,6 +19,7 @@ using native eCommerce, inventory, sales, delivery, and purchasing.
 
 - Odoo 19 Community, PostgreSQL 15
 - `website_sale` and `website_sale_stock`
+- official `theme_vehicle` foundation with Tisoha industrial overrides
 - industrial homepage, header, storefront, and PDF styles
 - six mechanical website and internal product categories
 - 24 reproducible starter SKUs with codes, descriptions, prices, and

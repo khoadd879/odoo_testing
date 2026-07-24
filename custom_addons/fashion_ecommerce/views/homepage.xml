@@ -8,9 +8,13 @@
         <xpath expr="//div[@id='wrap']" position="inside">
             <div class="tm-home">
                 <section class="tm-hero" aria-label="Cửa hàng dụng cụ và thiết bị cơ khí">
+                    <div class="tm-hero__index" aria-hidden="true">
+                        <span>WORKSHOP SUPPLY</span>
+                        <strong>01</strong>
+                    </div>
                     <div class="container">
                         <div class="tm-hero__content">
-                            <span class="tm-eyebrow">TISOHA CƠ KHÍ</span>
+                            <span class="tm-eyebrow">TISOHA CƠ KHÍ · EST. 2026</span>
                             <h1>Thiết bị chuẩn.<br/>Công việc chắc.</h1>
                             <p>
                                 Dụng cụ, máy móc và vật tư cho xưởng cơ khí,
@@ -19,6 +23,11 @@
                             <div class="d-flex flex-wrap gap-3">
                                 <a href="/shop" class="btn tm-btn-primary">Xem sản phẩm</a>
                                 <a href="#tm-categories" class="btn tm-btn-secondary">Chọn theo nhu cầu</a>
+                            </div>
+                            <div class="tm-hero__spec">
+                                <span>24 SKU sẵn kho</span>
+                                <span>06 nhóm chuyên dụng</span>
+                                <span>Giao từ HCM</span>
                             </div>
                         </div>
                     </div>

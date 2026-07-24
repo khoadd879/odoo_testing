@@ -4,6 +4,54 @@ Most recent entry first.
 
 ---
 
+## E007 — Vehicle-based mechanical storefront theme — done
+
+### Scope
+
+Adopt Odoo 19's official Vehicle theme as the active website theme,
+then adapt it to the existing Tisoha mechanical catalog without
+replacing products, inventory, checkout, reports, or owner branding.
+
+### Delivered
+
+- `theme_vehicle` is an explicit storefront dependency and is activated
+  reproducibly on both existing and fresh databases.
+- The Vehicle palette is replaced with Tisoha charcoal, steel, white,
+  and safety-amber colors while retaining the theme's Oswald typography,
+  flat controls, and responsive layout foundation.
+- The desktop and mobile headers, hero, navigation, buttons, category
+  area, product cards, and footer now form one industrial visual system.
+- The header renders the live Tisoha logo/wordmark and actual company
+  phone instead of Odoo's placeholder contact number.
+- Theme activation preserves `Tisoha Cơ Khí` as the website name and
+  leaves all 24 mechanical SKUs and their stock records unchanged.
+- Upgrade migrations `19.0.2.1.0` and `19.0.2.1.1` switch the theme and
+  preserve the website identity safely.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo installed `theme_common` and
+  `theme_vehicle`, unloaded `theme_default`, loaded the Vehicle stream
+  for website `1`, and applied version `19.0.2.1.1`.
+- Odoo shell: active website theme is `theme_vehicle`; both theme
+  modules are installed; storefront module version is `19.0.2.1.1`;
+  the catalog still contains 24 active `TCK-*` products.
+- Public HTTP: homepage and shop returned `200`; compiled CSS contains
+  Oswald, the Tisoha `#f3a712` palette, and the mechanical hero; header
+  HTML contains `tel:1234567890`.
+- Headless Chrome visual review passed at desktop `1440 × 1000`, mobile
+  `390 × 844`, and shop `1440 × 1000`.
+- Odoo tests: nine test methods, `0 failed`, `0 errors`; the new test
+  verifies the Vehicle theme, upstream theme, and palette asset.
+- `./scripts/agent_check.sh`: `31 passed`, `0 failed`; both services are
+  healthy and recent Odoo logs contain no traceback or module error.
+
+### Blockers
+
+None.
+
+---
+
 ## E006 — Owner-supplied Tisoha logo — done
 
 ### Scope

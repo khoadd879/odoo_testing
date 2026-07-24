@@ -1,0 +1,14 @@
+// Keep the official Vehicle theme structure while replacing its automotive
+// pastels with the Tisoha mechanical-store palette.
+$o-theme-color-palettes: map-merge(
+    $o-theme-color-palettes,
+    (
+        "vehicle-1": (
+            "alpha": #f3a712,
+            "beta": #52616d,
+            "gamma": #f8f8f6,
+            "delta": #111820,
+            "epsilon": #c97c00,
+        ),
+    )
+);

@@ -12,6 +12,7 @@
 | Module | Responsibility |
 |---|---|
 | `website` | page rendering, editor, menus, assets, SEO |
+| `theme_vehicle` | official responsive theme, Oswald typography, and flat control foundation |
 | `website_sale` | catalog, product page, cart, checkout, sale orders |
 | `website_sale_stock` | product availability and stock-aware storefront |
 | `sale` | quotations and sales orders |
@@ -29,6 +30,7 @@ and no custom cart, checkout, payment, or order controller.
 
 It provides:
 
+- activation and industrial adaptation of Odoo's official Vehicle theme;
 - inherited homepage and header templates;
 - namespaced storefront SCSS;
 - original Tisoha Cơ Khí logo/favicon assets and generated industrial
