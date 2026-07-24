@@ -4,6 +4,54 @@ Most recent entry first.
 
 ---
 
+## E002B — Tisoha identity and stock guard — done
+
+### Scope
+
+Apply the supplied Tisoha company details and an original logo, enable
+native variant inventory tracking, seed 10 units for every starter
+variant, and prevent customers from ordering above available stock.
+
+### Delivered
+
+- The main company and website are named `Tisoha`; email, phone, and
+  city are `tisoha@gmail.com`, `1234567890`, and `HCM`.
+- An original Tisoha horizontal logo and square favicon are stored as
+  editable SVG and production PNG assets. The raster wordmark uses the
+  OFL-licensed Cormorant Garamond typeface; provenance is recorded in
+  `docs/ASSET_NOTES.md`.
+- All eight starter templates now track inventory, display
+  availability, and have `allow_out_of_stock_order=False`.
+- All 56 size/color variants have exactly 10 units in `WH/Stock`
+  (560 units total).
+- The `19.0.1.2.0` migration updates the existing database; the
+  post-install hook and XML defaults reproduce the same behavior on a
+  fresh database.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo ran
+  `fashion_ecommerce: Running upgrade [19.0.1.2.0>] post-migrate`.
+- Odoo shell: `COMPANY Tisoha tisoha@gmail.com 1234567890 ... HCM VN
+  VND`; company/website logo binaries and favicon are non-empty.
+- Odoo shell: `CATALOG 8 56 8 0 8`; all eight templates are storable,
+  zero allow overselling, and all eight display availability.
+- Odoo shell: `STOCK 56 10.0 10.0 560.0 [10.0]`.
+- Native cart guard: requesting 11 units allowed 10; the automated
+  zero-stock case requested 1 and allowed 0 with a warning.
+- Public HTTP: `/`, `/shop`, and the native website logo endpoint
+  returned `200`; page title and header contain `Tisoha`.
+- Odoo tests: five test methods, `0 failed`, `0 errors`.
+- `./scripts/agent_check.sh`: 26 passed, 0 failed.
+- `docker compose -p odoo_fashion ps`: Odoo and PostgreSQL healthy.
+
+### Blockers
+
+None. `HCM` is stored exactly as supplied; no street, district, or
+postal code was invented.
+
+---
+
 ## E002A — Starter catalog and landing photography — done
 
 ### Scope

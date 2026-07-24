@@ -29,10 +29,12 @@ It provides:
 
 - an inherited `website.homepage` template;
 - namespaced storefront SCSS;
-- an owned hero image;
+- original Tisoha logo/favicon assets and an owned hero image;
 - website categories;
 - Size and Color attributes;
 - eight starter product templates.
+- installation/migration helpers for company identity and reproducible
+  initial variant stock.
 
 ## Product modeling
 
@@ -41,6 +43,11 @@ four sizes by two colors creates eight real `product.product` rows,
 allowing stock to be tracked per sellable SKU. Merchandising concepts
 such as collection, style, or occasion should use website categories,
 tags, or future non-variant fields.
+
+The starter records use Odoo 19's native `is_storable` field and
+`website_sale_stock`'s `allow_out_of_stock_order=False`. Stock is
+initialized through standard `stock.quant` inventory adjustments in
+the main warehouse; no custom stock or cart model is introduced.
 
 ## Search decision
 

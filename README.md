@@ -1,9 +1,11 @@
-# Fashion eCommerce
+# Tisoha eCommerce
 
-Clean Odoo 19 storefront built on native `website_sale` and
+Tisoha's clean Odoo 19 storefront is built on native `website_sale` and
 `website_sale_stock`. The custom module owns only project-specific
 branding, homepage content, styling, product categories, attributes,
-Vietnam/VND defaults, and a reproducible starter catalog.
+Vietnam/VND defaults, and a reproducible starter catalog. Every starter
+size/color variant begins with 10 units, inventory is tracked, and the
+native website cart prevents orders above available stock.
 
 The starter catalog includes locally optimized Pexels photography.
 Source, photographer, license, and production-use notes are recorded in

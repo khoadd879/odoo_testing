@@ -16,8 +16,11 @@ PRODUCT_IMAGES = {
 }
 
 
-def migrate(cr, version):
+def migrate(cr, version) -> None:
     """Seed missing starter images without replacing administrator uploads."""
+    if not version:
+        return
+
     env = api.Environment(cr, SUPERUSER_ID, {})
     for xmlid, filename in PRODUCT_IMAGES.items():
         product = env.ref(xmlid)

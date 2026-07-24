@@ -18,13 +18,14 @@
 - Only published, saleable products appear publicly.
 - Size and color are real variants because they can affect stock.
 - Category and merchandising metadata must not create SKU variants.
+- Every starter size/color variant is stock-tracked; the website cart
+  caps quantity to available stock and rejects an out-of-stock variant.
 - The storefront never invents stock, delivery dates, discounts, or
   payment status.
 - Checkout, order creation, and stock reservation stay native.
 
 ## Edge cases to verify later
 
-- out-of-stock variant
 - guest checkout
 - failed or cancelled payment
 - invalid delivery address

@@ -7,6 +7,9 @@
             <field name="list_price">890000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">10</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
@@ -25,6 +28,9 @@
             <field name="list_price">390000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">20</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
@@ -43,6 +49,9 @@
             <field name="list_price">1890000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">30</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_tops')])]"/>
@@ -61,6 +70,9 @@
             <field name="list_price">990000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">40</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
@@ -79,6 +91,9 @@
             <field name="list_price">790000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">50</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_bottoms')])]"/>
@@ -97,6 +112,9 @@
             <field name="list_price">1490000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">60</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses')])]"/>
@@ -115,6 +133,9 @@
             <field name="list_price">1090000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">70</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_dresses')])]"/>
@@ -133,6 +154,9 @@
             <field name="list_price">490000</field>
             <field name="sale_ok">True</field>
             <field name="purchase_ok">False</field>
+            <field name="is_storable">True</field>
+            <field name="allow_out_of_stock_order">False</field>
+            <field name="show_availability">True</field>
             <field name="is_published">True</field>
             <field name="website_sequence">80</field>
             <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_accessories')])]"/>

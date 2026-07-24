@@ -1,3 +1,5 @@
+from typing import Any
+
 from odoo.tests import HttpCase, tagged
 
 
@@ -5,10 +7,24 @@ from odoo.tests import HttpCase, tagged
 class TestStorefront(HttpCase):
     """Smoke tests for the public storefront."""
 
+    def _seed_products(self) -> Any:
+        """Return only the eight starter templates owned by this module."""
+        return self.env["product.template"].browse([
+            self.env.ref("fashion_ecommerce.product_linen_shirt").id,
+            self.env.ref("fashion_ecommerce.product_essential_tee").id,
+            self.env.ref("fashion_ecommerce.product_relaxed_blazer").id,
+            self.env.ref("fashion_ecommerce.product_wide_leg_trousers").id,
+            self.env.ref("fashion_ecommerce.product_everyday_chinos").id,
+            self.env.ref("fashion_ecommerce.product_minimal_midi_dress").id,
+            self.env.ref("fashion_ecommerce.product_softline_skirt").id,
+            self.env.ref("fashion_ecommerce.product_canvas_tote").id,
+        ])
+
     def test_homepage_and_shop_are_public(self) -> None:
         homepage = self.url_open("/")
         self.assertEqual(homepage.status_code, 200)
         self.assertIn("Trang phục đẹp", homepage.text)
+        self.assertIn("Tisoha", homepage.text)
         self.assertIn("products/linen-shirt.webp", homepage.text)
         self.assertIn("products/canvas-tote.webp", homepage.text)
 
@@ -17,21 +33,74 @@ class TestStorefront(HttpCase):
         self.assertIn("Áo sơ mi Linen", shop.text)
 
     def test_seed_catalog_is_published(self) -> None:
-        products = self.env["product.template"].search([
-            ("id", "in", [
-                self.env.ref("fashion_ecommerce.product_linen_shirt").id,
-                self.env.ref("fashion_ecommerce.product_essential_tee").id,
-                self.env.ref("fashion_ecommerce.product_relaxed_blazer").id,
-                self.env.ref("fashion_ecommerce.product_wide_leg_trousers").id,
-                self.env.ref("fashion_ecommerce.product_everyday_chinos").id,
-                self.env.ref("fashion_ecommerce.product_minimal_midi_dress").id,
-                self.env.ref("fashion_ecommerce.product_softline_skirt").id,
-                self.env.ref("fashion_ecommerce.product_canvas_tote").id,
-            ]),
-        ])
+        products = self._seed_products()
         self.assertEqual(len(products), 8)
         self.assertTrue(all(products.mapped("is_published")))
         self.assertTrue(all(products.mapped("image_1920")))
+
+    def test_tisoha_brand_identity(self) -> None:
+        company = self.env.ref("base.main_company")
+        website = self.env.ref("website.default_website")
+
+        self.assertEqual(company.name, "Tisoha")
+        self.assertEqual(company.email, "tisoha@gmail.com")
+        self.assertEqual(company.phone, "1234567890")
+        self.assertFalse(company.street)
+        self.assertEqual(company.city, "HCM")
+        self.assertTrue(company.logo)
+        self.assertEqual(website.name, "Tisoha")
+        self.assertTrue(website.logo)
+        self.assertTrue(website.favicon)
+
+    def test_seed_inventory_blocks_overselling(self) -> None:
+        products = self._seed_products()
+        variants = products.product_variant_ids
+        company = self.env.ref("base.main_company")
+        website = self.env.ref("website.default_website")
+        warehouse = self.env["stock.warehouse"].search([
+            ("company_id", "=", company.id),
+        ], limit=1)
+
+        self.assertEqual(len(variants), 56)
+        self.assertTrue(all(products.mapped("is_storable")))
+        self.assertFalse(any(products.mapped("allow_out_of_stock_order")))
+        self.assertTrue(all(products.mapped("show_availability")))
+        quantities = variants.with_context(
+            location=warehouse.lot_stock_id.id
+        ).mapped("qty_available")
+        self.assertEqual(set(quantities), {10.0})
+
+        product = variants[0]
+        order = self.env["sale.order"].create({
+            "partner_id": company.partner_id.id,
+            "website_id": website.id,
+        })
+        allowed_quantity, warning = order._verify_updated_quantity(
+            None,
+            product.id,
+            11.0,
+            product.uom_id.id,
+        )
+        self.assertEqual(allowed_quantity, 10.0)
+        self.assertTrue(warning)
+
+        quant = self.env["stock.quant"].search([
+            ("product_id", "=", product.id),
+            ("location_id", "=", warehouse.lot_stock_id.id),
+            ("lot_id", "=", False),
+            ("package_id", "=", False),
+            ("owner_id", "=", False),
+        ], limit=1)
+        quant.with_context(inventory_mode=True).inventory_quantity = 0.0
+        quant.action_apply_inventory()
+        allowed_quantity, warning = order._verify_updated_quantity(
+            None,
+            product.id,
+            1.0,
+            product.uom_id.id,
+        )
+        self.assertEqual(allowed_quantity, 0.0)
+        self.assertTrue(warning)
 
     def test_vietnamese_store_locale(self) -> None:
         company = self.env.ref("base.main_company")

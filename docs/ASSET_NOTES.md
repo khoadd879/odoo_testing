@@ -1,5 +1,26 @@
 # Asset notes
 
+## Tisoha logo
+
+- Output:
+  `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-logo.svg`
+  and `.png`
+- Favicon/monogram:
+  `custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-mark.svg`
+  and `.png`
+- Design: original project artwork; charcoal serif wordmark with a
+  terracotta circular `T` monogram
+- Typeface used for the raster export: Cormorant Garamond Medium by
+  Christian Thalmann / the Cormorant Project Authors
+- Typeface source:
+  <https://github.com/CatharsisFonts/Cormorant>
+- License:
+  [SIL Open Font License 1.1](https://github.com/CatharsisFonts/Cormorant/blob/master/OFL.txt)
+
+No existing company or fashion-brand logo was copied. The editable SVG
+sources and production PNG exports are stored locally, so the website
+does not depend on a third-party logo or font service at runtime.
+
 ## Homepage hero
 
 - Tool mode: built-in image generation

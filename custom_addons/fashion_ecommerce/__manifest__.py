@@ -1,17 +1,17 @@
 {
-    "name": "Fashion eCommerce",
-    "version": "19.0.1.1.0",
+    "name": "Tisoha eCommerce",
+    "version": "19.0.1.2.0",
     "category": "Website/eCommerce",
-    "summary": "Clean Odoo 19 fashion storefront foundation",
+    "summary": "Tisoha fashion storefront with reproducible inventory",
     "description": """
-Fashion eCommerce
-=================
+Tisoha eCommerce
+================
 
 Provides the project-owned storefront layer on top of native Odoo
 eCommerce: homepage content, visual styling, website categories,
 product attributes, and a small reproducible catalog.
     """,
-    "author": "Fashion eCommerce project",
+    "author": "Tisoha",
     "license": "LGPL-3",
     "depends": [
         "website_sale",

@@ -57,6 +57,23 @@ find custom_addons/fashion_ecommerce/static/src/img/products \
 The expected result is four local category images on the homepage,
 eight native product image URLs in the shop, and eight local WebP files.
 
+## E002B brand and inventory checks
+
+After upgrading to `19.0.1.2.0`, use Odoo shell to verify that:
+
+- the company and website name are `Tisoha`;
+- company email, phone, and city match the supplied values;
+- the company logo, website logo, and favicon are non-empty;
+- all eight templates have `is_storable=True`,
+  `allow_out_of_stock_order=False`, and `show_availability=True`;
+- exactly 56 project variants exist and each has 10 units in
+  `WH/Stock`, for a total of 560.
+
+The `TestStorefront.test_seed_inventory_blocks_overselling` test also
+calls Odoo's native website-sale quantity validator. It verifies both
+quantity capping (11 requested, 10 allowed) and rejection at zero stock
+(1 requested, 0 allowed).
+
 ## Completion gate
 
 Do not mark E001 done unless:

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title id="title">Tisoha</title>
+  <desc id="desc">Tisoha wordmark with a terracotta circular T monogram.</desc>
+  <g fill="none" stroke="#A45A43">
+    <circle cx="205" cy="210" r="151" stroke-width="5"/>
+    <path d="M116 121 C151 94 258 94 294 121" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text
+    x="205"
+    y="285"
+    fill="#1F1D1A"
+    font-family="'Cormorant Garamond', Garamond, Georgia, serif"
+    font-size="238"
+    font-weight="500"
+    text-anchor="middle">T</text>
+  <text
+    x="420"
+    y="278"
+    fill="#1F1D1A"
+    font-family="'Cormorant Garamond', Garamond, Georgia, serif"
+    font-size="190"
+    font-weight="500"
+    letter-spacing="25">TISOHA</text>
+</svg>

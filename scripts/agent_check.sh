@@ -99,6 +99,8 @@ check "feature list" test -f docs/FEATURE_LIST.json
 check "progress log" test -f docs/PROGRESS.md
 check "storefront manifest" test -f custom_addons/fashion_ecommerce/__manifest__.py
 check "owned hero image" test -f custom_addons/fashion_ecommerce/static/src/img/hero-fashion.webp
+check "Tisoha logo assets" test -f \
+  custom_addons/fashion_ecommerce/static/src/img/brand/tisoha-logo.png
 check "eight local product images" eight_product_assets_exist
 check "legacy AI module inactive" test ! -d custom_addons/fashion_ai_sales
 
@@ -116,6 +118,7 @@ check "shop reachable" curl -fsS -o /dev/null --max-time 15 http://localhost:807
 check "product detail reachable" curl -fsS -o /dev/null --max-time 15 \
   http://localhost:8070/shop/ao-so-mi-linen-2
 check "new homepage copy present" url_contains http://localhost:8070/ "Trang phục đẹp"
+check "Tisoha brand present" url_contains http://localhost:8070/ "Tisoha"
 check "landing category photography present" url_contains \
   http://localhost:8070/ "products/linen-shirt.webp"
 check "starter product present" url_contains http://localhost:8070/shop "Áo sơ mi Linen"

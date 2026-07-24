@@ -54,6 +54,30 @@
       ]
     },
     {
+      "id": "E002B",
+      "title": "Tisoha identity and stock guard",
+      "status": "done",
+      "owner": "agent",
+      "acceptance": [
+        "The main company and website use the supplied Tisoha name, email, phone, and HCM address",
+        "An original locally stored Tisoha logo and favicon render through native Odoo website binary fields",
+        "All 56 starter variants track inventory and begin with exactly 10 units in the main stock location",
+        "Every starter product disables selling when out of stock and shows availability",
+        "The native website cart caps requested quantity to available stock and rejects a zero-stock variant",
+        "The migration, automated tests, public endpoints, and project self-check pass"
+      ],
+      "evidence": [
+        "./scripts/update-module.sh fashion_ecommerce: exit 0; post-migrate 19.0.1.2.0 configured Tisoha identity and starter inventory",
+        "Odoo shell: COMPANY=Tisoha/tisoha@gmail.com/1234567890/HCM/VN/VND; company logo, website logo, and favicon are non-empty",
+        "Odoo shell: CATALOG 8 templates, 56 variants, 8 storable, 0 allow overselling, 8 show availability",
+        "Odoo shell: STOCK 56 quants, min=10, max=10, total=560 in WH/Stock",
+        "Native cart guard: request 11 allowed 10; automated zero-stock request 1 allowed 0 with warning",
+        "curl: homepage, shop, and website logo endpoint returned HTTP 200 and public HTML contains Tisoha",
+        "Odoo tests: 0 failed, 0 errors across 5 test methods",
+        "./scripts/agent_check.sh: 26 passed, 0 failed; Odoo and PostgreSQL healthy"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Commercial catalog and product photography",
       "status": "pending",

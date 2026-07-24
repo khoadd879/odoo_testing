@@ -1,9 +1,10 @@
-# Fashion eCommerce — Project Brief
+# Tisoha eCommerce — Project Brief
 
 ## Goal
 
-Build a clean, mobile-friendly fashion storefront on Odoo 19 using
-native eCommerce capabilities before adding automation or AI.
+Build a clean, mobile-friendly storefront for the Tisoha fashion brand
+on Odoo 19 using native eCommerce capabilities before adding
+automation or AI.
 
 ## Success
 
@@ -23,6 +24,8 @@ native eCommerce capabilities before adding automation or AI.
 - website categories
 - size and color product variants
 - eight reproducible starter products
+- inventory tracking with 10 units per starter variant
+- native cart enforcement when a variant is out of stock
 
 ## Deferred
 
