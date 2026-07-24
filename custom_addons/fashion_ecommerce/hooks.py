@@ -16,6 +16,8 @@ BRAND_REPORT_HEADER = "Modern essentials, made for every day."
 BRAND_REPORT_FOOTER = "Tisoha · HCM · tisoha@gmail.com · 1234567890"
 REPORT_INTERNAL_URL = "http://127.0.0.1:8069"
 INITIAL_VARIANT_STOCK = 10.0
+REORDER_MIN_QTY = 5.0
+REORDER_MAX_QTY = 20.0
 PRODUCT_XMLIDS = (
     "fashion_ecommerce.product_linen_shirt",
     "fashion_ecommerce.product_essential_tee",
@@ -134,7 +136,69 @@ def configure_inventory(env: Environment) -> None:
     quants_to_apply.action_apply_inventory()
 
 
+def configure_reordering_rules(env: Environment) -> int:
+    """Create one manual Buy replenishment rule for every starter variant."""
+    company = env.ref("base.main_company")
+    templates = env["product.template"].browse([
+        env.ref(xmlid).id for xmlid in PRODUCT_XMLIDS
+    ]).exists()
+    templates.write({"purchase_ok": True})
+    warehouse = env["stock.warehouse"].search([
+        ("company_id", "=", company.id),
+    ], limit=1)
+    if not warehouse:
+        raise ValueError("The Tisoha company has no stock warehouse.")
+
+    buy_route = env.ref("purchase_stock.route_warehouse0_buy")
+    rule_owner = env.ref("base.user_admin")
+    variants = templates.product_variant_ids
+    stock_location = warehouse.lot_stock_id
+    orderpoint_model = (
+        env["stock.warehouse.orderpoint"]
+        .with_user(rule_owner)
+        .with_context(active_test=False)
+    )
+    existing_orderpoints = orderpoint_model.search([
+        ("product_id", "in", variants.ids),
+        ("location_id", "=", stock_location.id),
+        ("company_id", "=", company.id),
+    ])
+    existing_by_product = {
+        orderpoint.product_id.id: orderpoint
+        for orderpoint in existing_orderpoints
+    }
+    common_values = {
+        "warehouse_id": warehouse.id,
+        "location_id": stock_location.id,
+        "company_id": company.id,
+        "product_min_qty": REORDER_MIN_QTY,
+        "product_max_qty": REORDER_MAX_QTY,
+        "trigger": "manual",
+        "route_id": buy_route.id,
+        "qty_to_order_manual": 0.0,
+        "snoozed_until": False,
+        "active": True,
+    }
+    to_create = []
+    for variant in variants:
+        orderpoint = existing_by_product.get(variant.id)
+        if orderpoint:
+            update_values = dict(common_values)
+            if orderpoint.create_uid == env.ref("base.user_root"):
+                update_values["create_uid"] = rule_owner.id
+            orderpoint.write(update_values)
+            continue
+        to_create.append({
+            **common_values,
+            "product_id": variant.id,
+        })
+
+    created_orderpoints = orderpoint_model.create(to_create)
+    return len(existing_orderpoints | created_orderpoints)
+
+
 def post_init_hook(env: Environment) -> None:
-    """Configure Tisoha branding and reproducible starter inventory."""
+    """Configure Tisoha branding, inventory, and replenishment rules."""
     configure_brand(env)
     configure_inventory(env)
+    configure_reordering_rules(env)

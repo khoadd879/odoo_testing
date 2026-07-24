@@ -4,6 +4,64 @@ Most recent entry first.
 
 ---
 
+## E002D — Purchase and bulk replenishment rules — done
+
+### Scope
+
+Enable Odoo's native Purchase workflow and create maintainable
+replenishment rules for the complete Tisoha starter catalog without
+inventing vendors, costs, or automatic purchase orders.
+
+### Delivered
+
+- Native `purchase` and `purchase_stock` are installed through the
+  storefront module dependency; the Purchase app and RFQ screens are
+  available.
+- All eight starter templates are enabled for purchasing.
+- All 56 size/color variants have one active rule at `WH/Stock`:
+  Min `5`, Max `20`, trigger `Manual`, route `Buy`.
+- Rules are generated in one idempotent batch by the install hook and
+  the `19.0.1.4.2` upgrade migration; no per-variant UI entry is needed.
+- The manual trigger intentionally keeps replenishment as an operator
+  proposal. No vendor, vendor price, or RFQ is invented.
+
+### Verification evidence — 2026-07-24
+
+- Module upgrade: exit `0`; Odoo ran
+  `fashion_ecommerce: Running upgrade [19.0.1.4.2>] post-migrate` and
+  logged `Enabled purchasing and configured 56 persistent manual Buy
+  replenishment rules with min 5 and max 20`.
+- Odoo shell: `fashion_ecommerce`, `purchase`, and `purchase_stock`
+  are installed; all eight templates have `purchase_ok=True`.
+- Odoo shell: exactly `56` rules cover `56` variants, with Min `[5.0]`,
+  Max `[20.0]`, trigger `['manual']`, route `['Buy']`, and procurement
+  action `['buy']`.
+- All rule records are owned by administrator user `#2`. Calling
+  Odoo's cleanup routine in a rolled-back simulation removed `0` rules
+  and left all `56`, so they cannot be mistaken for temporary
+  superuser-created replenishment rows.
+- Native UI records exist for Purchase, Requests for Quotation, and
+  Inventory Replenishment.
+- A transaction-only stock simulation changed one variant from `10`
+  to `4`; Odoo proposed `16` units to reach Max `20`. The transaction
+  was rolled back and live stock returned to `10`.
+- The starter products have `0` vendor price records and the database
+  has `0` RFQs, proving that the safe setup did not invent purchasing
+  data or create an order.
+- Odoo tests: seven test methods, `0 failed`, `0 errors`; the new test
+  covers dependency state, purchasability, all 56 rules, Buy routing,
+  and the 4-to-20 replenishment calculation.
+- `./scripts/agent_check.sh`: `29 passed`, `0 failed`; Odoo and
+  PostgreSQL are healthy and recent Odoo service logs are clean.
+
+### Blockers
+
+No implementation blocker. Before creating a real RFQ from
+Replenishment, an administrator must add the actual vendor, purchase
+price, vendor lead time, and purchase unit to each applicable product.
+
+---
+
 ## E002C — Polished Tisoha sales PDFs — done
 
 ### Scope

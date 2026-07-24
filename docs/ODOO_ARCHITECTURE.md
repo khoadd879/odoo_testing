@@ -16,6 +16,8 @@
 | `website_sale_stock` | product availability and stock-aware storefront |
 | `sale` | quotations and sales orders |
 | `stock` | variant inventory and delivery operations |
+| `purchase` | vendors, RFQs, purchase orders, and purchase prices |
+| `purchase_stock` | Buy route, RFQ procurement, and incoming receipts |
 | `delivery` | checkout delivery methods |
 | `payment` / `website_payment` | payment-provider flow |
 | `portal` | customer order access |
@@ -35,6 +37,8 @@ It provides:
 - eight starter product templates.
 - installation/migration helpers for company identity and reproducible
   initial variant stock.
+- installation/migration helpers for native Purchase and one manual
+  Buy replenishment rule per starter variant.
 
 ## Product modeling
 
@@ -48,6 +52,12 @@ The starter records use Odoo 19's native `is_storable` field and
 `website_sale_stock`'s `allow_out_of_stock_order=False`. Stock is
 initialized through standard `stock.quant` inventory adjustments in
 the main warehouse; no custom stock or cart model is introduced.
+
+Replenishment uses Odoo 19's native `stock.warehouse.orderpoint`.
+Each starter variant at `WH/Stock` has Min 5, Max 20, a manual trigger,
+and the standard `purchase_stock.route_warehouse0_buy` route. The
+project does not implement a custom procurement scheduler or purchase
+model. Manual mode is required until real vendor and cost data exists.
 
 ## Search decision
 

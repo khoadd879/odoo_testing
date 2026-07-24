@@ -6,7 +6,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/linen-shirt.jpg"/>
             <field name="list_price">890000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -27,7 +27,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/essential-tee.jpg"/>
             <field name="list_price">390000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -48,7 +48,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/relaxed-blazer.jpg"/>
             <field name="list_price">1890000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -69,7 +69,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/wide-leg-trousers.jpg"/>
             <field name="list_price">990000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -90,7 +90,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/everyday-chinos.jpg"/>
             <field name="list_price">790000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -111,7 +111,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/minimal-midi-dress.jpg"/>
             <field name="list_price">1490000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -132,7 +132,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/softline-skirt.jpg"/>
             <field name="list_price">1090000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>
@@ -153,7 +153,7 @@
             <field name="image_1920" type="base64" file="fashion_ecommerce/static/src/img/products/canvas-tote.jpg"/>
             <field name="list_price">490000</field>
             <field name="sale_ok">True</field>
-            <field name="purchase_ok">False</field>
+            <field name="purchase_ok">True</field>
             <field name="is_storable">True</field>
             <field name="allow_out_of_stock_order">False</field>
             <field name="show_availability">True</field>

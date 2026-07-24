@@ -1,6 +1,6 @@
 {
     "name": "Tisoha eCommerce",
-    "version": "19.0.1.3.2",
+    "version": "19.0.1.4.2",
     "category": "Website/eCommerce",
     "summary": "Tisoha fashion storefront with reproducible inventory",
     "description": """
@@ -15,6 +15,7 @@ product attributes, and a small reproducible catalog.
     "license": "LGPL-3",
     "depends": [
         "account",
+        "purchase_stock",
         "sale",
         "stock",
         "website_sale",

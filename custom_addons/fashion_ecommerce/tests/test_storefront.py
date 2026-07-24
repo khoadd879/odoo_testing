@@ -170,6 +170,69 @@ class TestStorefront(HttpCase):
         self.assertEqual(allowed_quantity, 0.0)
         self.assertTrue(warning)
 
+    def test_bulk_manual_reordering_rules(self) -> None:
+        products = self._seed_products()
+        variants = products.product_variant_ids
+        company = self.env.ref("base.main_company")
+        warehouse = self.env["stock.warehouse"].search([
+            ("company_id", "=", company.id),
+        ], limit=1)
+        buy_route = self.env.ref("purchase_stock.route_warehouse0_buy")
+        orderpoints = self.env["stock.warehouse.orderpoint"].search([
+            ("product_id", "in", variants.ids),
+            ("location_id", "=", warehouse.lot_stock_id.id),
+            ("company_id", "=", company.id),
+        ])
+
+        self.assertEqual(
+            self.env["ir.module.module"].search([
+                ("name", "=", "purchase"),
+            ]).state,
+            "installed",
+        )
+        self.assertEqual(
+            self.env["ir.module.module"].search([
+                ("name", "=", "purchase_stock"),
+            ]).state,
+            "installed",
+        )
+        self.assertEqual(len(orderpoints), 56)
+        self.assertEqual(set(orderpoints.product_id.ids), set(variants.ids))
+        self.assertTrue(all(products.mapped("purchase_ok")))
+        self.assertEqual(set(orderpoints.mapped("product_min_qty")), {5.0})
+        self.assertEqual(set(orderpoints.mapped("product_max_qty")), {20.0})
+        self.assertEqual(set(orderpoints.mapped("trigger")), {"manual"})
+        self.assertEqual(orderpoints.route_id, buy_route)
+        self.assertEqual(set(orderpoints.rule_ids.mapped("action")), {"buy"})
+        self.assertTrue(all(orderpoints.mapped("active")))
+        self.assertNotIn(
+            self.env.ref("base.user_root"),
+            orderpoints.create_uid,
+        )
+
+        product = variants[0]
+        quant = self.env["stock.quant"].search([
+            ("product_id", "=", product.id),
+            ("location_id", "=", warehouse.lot_stock_id.id),
+            ("lot_id", "=", False),
+            ("package_id", "=", False),
+            ("owner_id", "=", False),
+        ], limit=1)
+        quant.with_context(inventory_mode=True).inventory_quantity = 4.0
+        quant.action_apply_inventory()
+        orderpoint = orderpoints.filtered(
+            lambda rule: rule.product_id == product
+        )
+        orderpoint.invalidate_recordset([
+            "qty_on_hand",
+            "qty_forecast",
+            "qty_to_order",
+            "qty_to_order_computed",
+        ])
+        self.assertEqual(orderpoint.qty_on_hand, 4.0)
+        self.assertEqual(orderpoint.qty_forecast, 4.0)
+        self.assertEqual(orderpoint.qty_to_order, 16.0)
+
     def test_vietnamese_store_locale(self) -> None:
         company = self.env.ref("base.main_company")
         self.assertEqual(company.country_id, self.env.ref("base.vn"))

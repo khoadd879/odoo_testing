@@ -24,6 +24,27 @@
   payment status.
 - Checkout, order creation, and stock reservation stay native.
 
+## Replenishment and purchasing
+
+1. Every starter size/color variant has a rule at `WH/Stock` with
+   Min `5`, Max `20`, trigger `Manual`, and route `Buy`.
+2. While forecast stock is at least 5, Odoo proposes no purchase.
+3. When forecast stock falls below 5, **Inventory → Operations →
+   Replenishment** calculates enough quantity to return to 20.
+4. The stock or purchasing operator reviews the proposed quantity and
+   vendor, then clicks **Order** only when the data is correct.
+5. Odoo creates an RFQ in **Purchase → Orders → Requests for
+   Quotation**. Purchasing confirms it after checking vendor, price,
+   quantity, and expected date.
+6. The warehouse receives the goods from **Inventory → Operations →
+   Receipts** and validates the actual received quantity.
+7. Validating the receipt increases on-hand stock; vendor billing and
+   payment continue through native Purchase and Accounting.
+
+No vendor or purchase price is seeded. Until real vendor information
+is added, the rules remain safe replenishment proposals and must not
+be ordered.
+
 ## Edge cases to verify later
 
 - guest checkout
@@ -31,3 +52,5 @@
 - invalid delivery address
 - return/refund
 - abandoned cart
+- partial vendor receipt and backorder
+- vendor return and purchase refund

@@ -97,6 +97,37 @@ check of the logo, product thumbnails, totals, contact block, and page
 footer. Create preview records in a temporary transaction and roll it
 back after rendering.
 
+## E002D Purchase and replenishment checks
+
+After upgrading to `19.0.1.4.2`, use Odoo shell to confirm that:
+
+- `purchase` and `purchase_stock` are installed;
+- the Purchase root menu and RFQ action exist;
+- all eight starter templates have `purchase_ok=True`;
+- exactly 56 active `stock.warehouse.orderpoint` records cover the 56
+  starter variants at the main `WH/Stock` location;
+- every rule has Min 5, Max 20, trigger `manual`, route `Buy`, and a
+  resolved stock rule whose action is `buy`;
+- the rule creator is the administrator rather than superuser `#1`,
+  so native cleanup does not delete these persistent manual rules;
+- current stock remains 10 per variant and current suggested quantity
+  is zero;
+- no vendor price record or RFQ was invented.
+
+For calculation evidence, use a temporary transaction to set one
+variant to 4 units, invalidate the orderpoint quantity fields, and
+confirm `qty_to_order=16`. Roll back the transaction and verify the
+live quantity is 10 again.
+
+The operator paths are:
+
+- **Inventory → Operations → Replenishment** for proposals;
+- **Purchase → Orders → Requests for Quotation** for RFQs;
+- **Inventory → Operations → Receipts** for incoming goods.
+
+Do not click **Order** until the product has an approved vendor,
+purchase price, purchase unit, and lead time.
+
 ## Completion gate
 
 Do not mark E001 done unless:
